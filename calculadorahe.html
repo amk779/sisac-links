@@ -195,6 +195,10 @@
             color: #856404;
         }
 
+        .tax-visual {display:flex;height:34px;border-radius:8px;overflow:hidden;margin:15px 0 8px;font-weight:700;color:white;font-size:14px}
+        .tax-net {background:#38a169;display:flex;align-items:center;justify-content:center;width:72.5%}
+        .tax-cut {background:#e53e3e;display:flex;align-items:center;justify-content:center;width:27.5%}
+        .tax-rule {background:#ebf8ff;border-left:4px solid #3182ce;padding:14px 16px;border-radius:8px;margin:20px 0;font-size:15px}
         .hidden {
             display: none;
         }
@@ -374,10 +378,7 @@
 
             <!-- ABA CALCULADORA -->
             <div id="calculadora" class="tab-content active">
-                <div class="disclaimer">
-                    <strong>⚠️ ATENÇÃO:</strong> O IRRF não é uma alíquota fixa de 27,5% sobre as horas extras. Ele é progressivo sobre a base mensal e, nesta calculadora, só é estimado se você informar os rendimentos tributáveis do mês.
-                    Não inclui outros encargos sociais, previdência ou descontos legais.
-                </div>
+                <div class="tax-rule"><strong>Imposto, sem complicar:</strong> seu salário já ocupa as faixas baixas do IRRF. A hora extra entra por cima, normalmente na faixa de <strong>27,5%</strong>. Por isso a calculadora já desconta 27,5% e mostra o líquido estimado: <strong>de cada R$ 100, sobram R$ 72,50</strong>.</div>
 
                 <div class="form-group">
                     <label for="posto">Posto/Graduação:</label>
@@ -425,22 +426,6 @@
                     </div>
                 </div>
 
-                <div class="calculator-grid">
-                    <div class="form-group">
-                        <label for="rendimentos_mes">Rendimentos tributáveis do mês sem HE/VD (opcional, para estimar IRRF):</label>
-                        <input type="number" id="rendimentos_mes" min="0" value="0" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label for="previdencia_mes">Contribuição previdenciária dedutível do mês (opcional):</label>
-                        <input type="number" id="previdencia_mes" min="0" value="0" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label for="dependentes">Dependentes para IRRF:</label>
-                        <input type="number" id="dependentes" min="0" value="0" step="1">
-                    </div>
-                </div>
-                <p class="info-text">Sem os rendimentos do mês, o resultado mostra o bruto e não estima IRRF. Não existe alíquota fixa de 27,5% só sobre HE: o IRRF é progressivo sobre a base mensal.</p>
-
                 <button class="btn btn-primary" onclick="calcularHoras()">CALCULAR</button>
 
                 <div id="resultado" class="result-section hidden">
@@ -474,7 +459,7 @@
                     <div style="margin-bottom: 20px;">
                         <h4 style="color: #e53e3e; margin-bottom: 15px;">📉 Descontos</h4>
                         <div class="result-item">
-                            <span>IRRF incremental estimado sobre HE + VD:</span>
+                            <span>IRRF estimado (27,5% sobre HE + VD):</span>
                             <span id="irrf_he" class="negative">R$ 0,00</span>
                         </div>
                     </div>
@@ -490,6 +475,12 @@
                         <span id="total_liquido">R$ 0,00</span>
                     </div>
 
+                    <div class="tax-visual" aria-label="De cada 100 reais, 72 reais e 50 centavos ficam líquidos e 27 reais e 50 centavos são imposto estimado">
+                        <div class="tax-net">Líquido 72,5%</div>
+                        <div class="tax-cut">IRRF 27,5%</div>
+                    </div>
+                    <p style="font-size:14px;color:#4a5568;">Estimativa simples. No contracheque, o IRRF é progressivo sobre o mês inteiro e pode variar conforme o total tributável; entre R$ 5.000 e R$ 7.350, a perda gradual da redução pode elevar o desconto marginal para cerca de 40,8%.</p>
+
                     <!-- DETALHAMENTO DO CÁLCULO -->
                     <div class="breakdown">
                         <h4 style="color: #4a5568; margin-bottom: 10px;">🧮 Detalhamento do Cálculo</h4>
@@ -502,7 +493,7 @@
                             <span id="breakdown_vd_bruto">R$ 0,00</span>
                         </div>
                         <div class="result-item">
-                            <span>IRRF incremental estimado:</span>
+                            <span>IRRF estimado (27,5%):</span>
                             <span id="breakdown_irrf" class="negative">R$ 0,00</span>
                         </div>
                     </div>
@@ -610,7 +601,7 @@
                         <li><strong>Adicional noturno:</strong> Lei Estadual nº 7.990/2001, art. 109: serviço entre 22h e 5h com acréscimo de 50%; no serviço extraordinário noturno, o acréscimo incide sobre a remuneração da hora extra. Por isso, nesta tabela, HE noturna = HE diurna + adicional HE noturna.</li>
                         <li><strong>VD:</strong> é a rubrica administrativa de Valor Diário/VD Evento usada pela Administração para certos serviços. Não foi localizada lei estadual específica criando o VD como substituto geral da hora extra; há decisões do TJBA reconhecendo diferenças quando serviço extraordinário foi pago por VD abaixo da hora extra do art. 108. Nesta calculadora, VD é tratado pelo valor-hora da tabela, sem presumir que ele seja juridicamente igual à HE.</li>
                         <li><strong>Soldo e GAP:</strong> valores remuneratórios atuais decorrem da Lei Estadual nº 14.890/2025. A tabela de HE desta página confere, para os postos/graduações principais, com soldo + GAP referência V, divisor 200 e acréscimo de 50%; quem está em outra referência de GAP deve conferir o contracheque.</li>
-                        <li><strong>IRRF:</strong> não é 27,5% fixo sobre HE. É imposto progressivo sobre a base mensal de rendimentos tributáveis, com deduções legais ou desconto simplificado e, em 2026, redução para rendimentos tributáveis de até R$ 7.350,00 conforme a Receita Federal.</li>
+                        <li><strong>IRRF:</strong> progressivo sobre o mês inteiro. Como o salário já ocupa as faixas baixas, a HE/VD normalmente cai na faixa marginal de 27,5%; a calculadora usa essa estimativa simples, sem pedir outros dados.</li>
                         <li><strong>Previdência:</strong> horas extras são verba transitória e não incorporável; pelo Tema 163 do STF, não deve incidir contribuição previdenciária sobre verba não incorporável aos proventos. O contracheque concreto prevalece para conferir rubricas e descontos.</li>
                     </ul>
                     <p><strong>Período noturno:</strong> das 22h às 5h.</p>
@@ -669,22 +660,6 @@
             'ALUNO OFICIAL - CFOA PM - ST': { he: [45.00, 22.50], vd: [37.73, 45.25] }
         };
 
-        function impostoMensal2026(rendimentosTributaveis, previdenciaDedutivel, dependentes) {
-            const deducoesLegais = previdenciaDedutivel + (dependentes * 189.59);
-            const deducao = Math.max(deducoesLegais, 607.20);
-            const base = Math.max(0, rendimentosTributaveis - deducao);
-            let imposto = 0;
-            if (base > 4664.68) imposto = base * 0.275 - 908.73;
-            else if (base > 3751.05) imposto = base * 0.225 - 675.49;
-            else if (base > 2826.65) imposto = base * 0.15 - 394.16;
-            else if (base > 2428.80) imposto = base * 0.075 - 182.16;
-            imposto = Math.max(0, imposto);
-            let reducao = 0;
-            if (rendimentosTributaveis <= 5000) reducao = Math.min(imposto, 312.89);
-            else if (rendimentosTributaveis <= 7350) reducao = Math.max(0, 978.62 - (0.133145 * rendimentosTributaveis));
-            return Math.max(0, imposto - Math.min(imposto, reducao));
-        }
-
         function formatarMoeda(valor) {
             return 'R$ ' + valor.toFixed(2).replace('.', ',');
         }
@@ -721,13 +696,8 @@
             const totalVD = totalVDNormal + totalVDNoturno;
             const totalBruto = totalHE + totalVD;
             
-            // IRRF incremental estimado: diferença do imposto mensal com e sem HE/VD.
-            const rendimentosMes = parseFloat(document.getElementById('rendimentos_mes').value) || 0;
-            const previdenciaMes = parseFloat(document.getElementById('previdencia_mes').value) || 0;
-            const dependentes = parseInt(document.getElementById('dependentes').value) || 0;
-            const irrfHE = rendimentosMes > 0
-                ? Math.max(0, impostoMensal2026(rendimentosMes + totalBruto, previdenciaMes, dependentes) - impostoMensal2026(rendimentosMes, previdenciaMes, dependentes))
-                : 0;
+            // Estimativa simples: extra normalmente cai na faixa marginal de 27,5%.
+            const irrfHE = totalBruto * 0.275;
             const totalLiquido = totalBruto - irrfHE;
 
             // Exibir resultados - Proventos
