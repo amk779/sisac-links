@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Gerador de release operacional da PMBA para enviar no WhatsApp.">
+<meta name="description" content="Gerador de release operacional para enviar no WhatsApp.">
 <title>Release Operacional · PAC</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1b2a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0d1b2a">
+<meta name="theme-color" content="#24384f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0d1b2a; --navy-2:#1b263b; --accent:#415a77;
-  --bg:#f4f6f8; --surface:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
-  --green:#1f7a4d; --gold:#a8842f; --radius:10px;
+  --navy:#24384f; --navy-2:#314a66; --accent:#5b7a99;
+  --bg:#f6f4ef; --surface:#fff; --text:#2e3a47; --muted:#6d7c8c; --border:#e5e1d7;
+  --green:#3d8560; --gold:#a8842f; --radius:14px;
 }
 [data-theme="dark"]{
   --bg:#10161f; --surface:#182130; --text:#e6ecf3; --muted:#94a6bb; --border:#2a3648;
@@ -30,22 +30,22 @@ header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .brand svg{width:26px;height:26px;color:#c9a959}
 .brand h1{font-size:1.15rem;font-weight:700;letter-spacing:.04em;line-height:1.2}
-.brand span{display:block;font-size:.72rem;font-weight:500;color:#9db4cc;letter-spacing:.06em;text-transform:uppercase}
-.credit{text-align:right;font-size:.8rem;color:#cbd5e1}
-.credit small{display:block;font-size:.72rem;color:#8fa3ba}
-main{max-width:900px;margin:0 auto;padding:26px 20px 8px}
+.brand span{display:block;font-size:.72rem;font-weight:500;color:#bccddd;letter-spacing:.06em;text-transform:uppercase}
+.credit{text-align:right;font-size:.8rem;color:#d5dfe9}
+.credit small{display:block;font-size:.72rem;color:#a7bccd}
+main{max-width:900px;margin:0 auto;padding:32px 20px 10px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:500}
 .back svg{width:17px;height:17px}
 h2.page{font-size:1.35rem;font-weight:700;color:var(--text);margin:2px 0 4px}
 .lede{color:var(--muted);font-size:.95rem;margin-bottom:20px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(36,56,79,.05);margin-bottom:16px}
 .card h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:16px}
 .card h3 svg{color:var(--gold)}
 .field{margin-bottom:16px}
 label{display:block;font-weight:600;font-size:.9rem;margin-bottom:7px}
 input,textarea,select{width:100%;min-height:52px;padding:12px 14px;font:inherit;font-size:1rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
 textarea{min-height:120px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(65,90,119,.15)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,122,153,.16)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .btn{appearance:none;border:1px solid var(--navy-2);background:var(--navy-2);color:#fff;font:inherit;font-weight:600;font-size:.94rem;min-height:50px;padding:12px 20px;border-radius:var(--radius);cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-decoration:none}
