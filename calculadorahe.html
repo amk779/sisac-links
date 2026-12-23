@@ -384,18 +384,22 @@
                     <select id="posto">
                         <option value="">Selecione seu posto</option>
                         <option value="CEL PM">CEL PM</option>
-                        <option value="TC PM">TC PM</option>
+                        <option value="TEN CEL PM">TEN CEL PM</option>
                         <option value="MAJ PM">MAJ PM</option>
                         <option value="CAP PM">CAP PM</option>
                         <option value="TEN PM">TEN PM</option>
-                        <option value="ASP PM">ASP PM</option>
-                        <option value="AL OF PM">AL OF PM</option>
-                        <option value="ST PM">ST PM</option>
+                        <option value="ASP OF PM">ASP OF PM</option>
+                        <option value="AL OF PM 1 ANO">AL OF PM 1 ANO</option>
+                        <option value="AL OF PM 2 ANO">AL OF PM 2 ANO</option>
+                        <option value="AL OF PM 3 ANO">AL OF PM 3 ANO</option>
+                        <option value="SUB TEN PM">SUB TEN PM</option>
                         <option value="SGT PM">SGT PM</option>
                         <option value="CB PM">CB PM</option>
                         <option value="SD PM">SD PM</option>
                         <option value="AL SD PM">AL SD PM</option>
-                        <option value="FUNC CIVIL">FUNC CIVIL</option>
+                        <option value="ALUNO OFICIAL - CFTA PM - ST">ALUNO OFICIAL - CFTA PM - ST</option>
+                        <option value="ALUNO OFICIAL - CFOA PM - SGT">ALUNO OFICIAL - CFOA PM - SGT</option>
+                        <option value="ALUNO OFICIAL - CFOA PM - ST">ALUNO OFICIAL - CFOA PM - ST</option>
                     </select>
                 </div>
 
@@ -411,17 +415,33 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="vd_normal">Valor Diário (VD) Diurno:</label>
-                        <input type="number" id="vd_normal" min="0" value="0">
+                        <label for="vd_normal">Horas em VD Diurno (valor por hora):</label>
+                        <input type="number" id="vd_normal" min="0" value="0" step="0.5">
                     </div>
 
                     <div class="form-group">
-                        <label for="vd_noturno">Valor Diário (VD) Noturno:</label>
-                        <input type="number" id="vd_noturno" min="0" value="0">
+                        <label for="vd_noturno">Horas em VD Noturno (valor por hora):</label>
+                        <input type="number" id="vd_noturno" min="0" value="0" step="0.5">
                     </div>
                 </div>
 
-                <button class="btn btn-primary" onclick="calcularHoras()">CALCULAR HORAS EXTRAS</button>
+                <div class="calculator-grid">
+                    <div class="form-group">
+                        <label for="rendimentos_mes">Rendimentos tributáveis do mês sem HE/VD (opcional, para estimar IRRF):</label>
+                        <input type="number" id="rendimentos_mes" min="0" value="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="previdencia_mes">Contribuição previdenciária dedutível do mês (opcional):</label>
+                        <input type="number" id="previdencia_mes" min="0" value="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="dependentes">Dependentes para IRRF:</label>
+                        <input type="number" id="dependentes" min="0" value="0" step="1">
+                    </div>
+                </div>
+                <p class="info-text">Sem os rendimentos do mês, o resultado mostra o bruto e não estima IRRF. Não existe alíquota fixa de 27,5% só sobre HE: o IRRF é progressivo sobre a base mensal.</p>
+
+                <button class="btn btn-primary" onclick="calcularHoras()">CALCULAR</button>
 
                 <div id="resultado" class="result-section hidden">
                     <h3 style="color: #2c5282; margin-bottom: 20px; text-align: center;">RESULTADO DO CÁLCULO</h3>
@@ -440,12 +460,12 @@
                         </div>
                         
                         <div class="result-item">
-                            <span>Valor Diário Diurno:</span>
+                            <span>VD Diurno (horas × valor-hora):</span>
                             <span id="total_vd_normal">R$ 0,00</span>
                         </div>
                         
                         <div class="result-item">
-                            <span>Valor Diário Noturno:</span>
+                            <span>VD Noturno (horas × valor-hora):</span>
                             <span id="total_vd_noturno">R$ 0,00</span>
                         </div>
                     </div>
@@ -454,7 +474,7 @@
                     <div style="margin-bottom: 20px;">
                         <h4 style="color: #e53e3e; margin-bottom: 15px;">📉 Descontos</h4>
                         <div class="result-item">
-                            <span>IRRF sobre H.E. (27,5%):</span>
+                            <span>IRRF incremental estimado sobre HE + VD:</span>
                             <span id="irrf_he" class="negative">R$ 0,00</span>
                         </div>
                     </div>
@@ -482,7 +502,7 @@
                             <span id="breakdown_vd_bruto">R$ 0,00</span>
                         </div>
                         <div class="result-item">
-                            <span>IRRF apenas sobre H.E.:</span>
+                            <span>IRRF incremental estimado:</span>
                             <span id="breakdown_irrf" class="negative">R$ 0,00</span>
                         </div>
                     </div>
@@ -506,20 +526,27 @@
                                     <tr>
                                         <th>POST/GRAD</th>
                                         <th>VL-HE</th>
-                                        <th>VL-AN</th>
+                                        <th>AD. HE NOTURNA</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>CEL PM</td><td>113,29</td><td>56,54</td></tr>
-                                    <tr><td>TC PM</td><td>103,10</td><td>51,55</td></tr>
-                                    <tr><td>MAJ PM</td><td>94,85</td><td>47,43</td></tr>
-                                    <tr><td>CAP PM</td><td>78,18</td><td>39,09</td></tr>
-                                    <tr><td>TEN PM</td><td>65,77</td><td>32,89</td></tr>
-                                    <tr><td>ASP PM</td><td>42,02</td><td>21,01</td></tr>
-                                    <tr><td>ST PM</td><td>41,31</td><td>20,65</td></tr>
-                                    <tr><td>SGT PM</td><td>38,47</td><td>19,24</td></tr>
-                                    <tr><td>CB PM</td><td>35,39</td><td>17,70</td></tr>
-                                    <tr><td>SD PM</td><td>33,35</td><td>16,68</td></tr>
+                                    <tr><td>CEL PM</td><td>130,46</td><td>65,23</td></tr>
+                                    <tr><td>TEN CEL PM</td><td>118,70</td><td>59,35</td></tr>
+                                    <tr><td>MAJ PM</td><td>109,17</td><td>54,59</td></tr>
+                                    <tr><td>CAP PM</td><td>89,95</td><td>44,98</td></tr>
+                                    <tr><td>TEN PM</td><td>75,36</td><td>37,68</td></tr>
+                                    <tr><td>ASP OF PM</td><td>45,25</td><td>22,63</td></tr>
+                                    <tr><td>AL OF PM 1 ANO</td><td>45,00</td><td>22,50</td></tr>
+                                    <tr><td>AL OF PM 2 ANO</td><td>45,00</td><td>22,50</td></tr>
+                                    <tr><td>AL OF PM 3 ANO</td><td>45,00</td><td>22,50</td></tr>
+                                    <tr><td>SUB TEN PM</td><td>44,44</td><td>22,22</td></tr>
+                                    <tr><td>SGT PM</td><td>41,18</td><td>20,59</td></tr>
+                                    <tr><td>CB PM</td><td>37,71</td><td>18,86</td></tr>
+                                    <tr><td>SD PM</td><td>35,39</td><td>17,70</td></tr>
+                                    <tr><td>AL SD PM</td><td>0,00</td><td>0,00</td></tr>
+                                    <tr><td>ALUNO OFICIAL - CFTA PM - ST</td><td>45,00</td><td>22,50</td></tr>
+                                    <tr><td>ALUNO OFICIAL - CFOA PM - SGT</td><td>45,00</td><td>22,50</td></tr>
+                                    <tr><td>ALUNO OFICIAL - CFOA PM - ST</td><td>45,00</td><td>22,50</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -533,23 +560,27 @@
                                     <tr>
                                         <th>POST/GRAD</th>
                                         <th>VL-VD</th>
-                                        <th>VL-AN</th>
+                                        <th>VD NOTURNO</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>CEL PM</td><td>67,94</td><td>81,48</td></tr>
-                                    <tr><td>TC PM</td><td>66,13</td><td>79,73</td></tr>
-                                    <tr><td>MAJ PM</td><td>65,57</td><td>78,66</td></tr>
-                                    <tr><td>CAP PM</td><td>65,40</td><td>78,40</td></tr>
-                                    <tr><td>TEN PM</td><td>64,90</td><td>77,69</td></tr>
-                                    <tr><td>ASP PM</td><td>45,16</td><td>54,18</td></tr>
-                                    <tr><td>AL OF PM</td><td>36,19</td><td>43,40</td></tr>
-                                    <tr><td>ST PM</td><td>33,83</td><td>40,61</td></tr>
-                                    <tr><td>SGT PM</td><td>28,03</td><td>33,83</td></tr>
-                                    <tr><td>CB PM</td><td>26,72</td><td>32,29</td></tr>
-                                    <tr><td>SD PM</td><td>26,72</td><td>32,29</td></tr>
-                                    <tr><td>AL SD PM</td><td>26,72</td><td>32,29</td></tr>
-                                    <tr><td>FUNC CIVIL</td><td>26,72</td><td>32,29</td></tr>
+                                    <tr><td>CEL PM</td><td>70,83</td><td>84,95</td></tr>
+                                    <tr><td>TEN CEL PM</td><td>68,95</td><td>82,71</td></tr>
+                                    <tr><td>MAJ PM</td><td>68,36</td><td>82,01</td></tr>
+                                    <tr><td>CAP PM</td><td>68,19</td><td>81,74</td></tr>
+                                    <tr><td>TEN PM</td><td>67,66</td><td>81,18</td></tr>
+                                    <tr><td>ASP OF PM</td><td>47,08</td><td>56,49</td></tr>
+                                    <tr><td>AL OF PM 1 ANO</td><td>37,73</td><td>45,25</td></tr>
+                                    <tr><td>AL OF PM 2 ANO</td><td>37,73</td><td>45,25</td></tr>
+                                    <tr><td>AL OF PM 3 ANO</td><td>37,73</td><td>45,25</td></tr>
+                                    <tr><td>SUB TEN PM</td><td>35,27</td><td>42,34</td></tr>
+                                    <tr><td>SGT PM</td><td>30,61</td><td>36,97</td></tr>
+                                    <tr><td>CB PM</td><td>29,22</td><td>35,27</td></tr>
+                                    <tr><td>SD PM</td><td>27,86</td><td>33,67</td></tr>
+                                    <tr><td>AL SD PM</td><td>0,00</td><td>0,00</td></tr>
+                                    <tr><td>ALUNO OFICIAL - CFTA PM - ST</td><td>37,73</td><td>45,25</td></tr>
+                                    <tr><td>ALUNO OFICIAL - CFOA PM - SGT</td><td>37,73</td><td>45,25</td></tr>
+                                    <tr><td>ALUNO OFICIAL - CFOA PM - ST</td><td>37,73</td><td>45,25</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -559,9 +590,10 @@
                 <div class="info-text" style="margin-top: 20px;">
                     <strong>Legenda:</strong>
                     <ul style="margin-top: 10px; margin-left: 20px;">
-                        <li><strong>VL-HE:</strong> Valor da Hora Extra</li>
-                        <li><strong>VL-VD:</strong> Valor do Diário</li>
-                        <li><strong>VL-AN:</strong> Valor do Adicional Noturno (das 22h às 5h)</li>
+                        <li><strong>VL-HE:</strong> valor da hora extra diurna, por hora</li>
+                        <li><strong>VL-VD:</strong> valor do VD diurno, por hora de serviço</li>
+                        <li><strong>Adicional HE noturna:</strong> acréscimo por hora extra entre 22h e 5h; <strong>VD noturno</strong> já é o valor-hora final da tabela</li>
+                    <li>Tabela de pagamento atualizada em 15/04/2026 e conferida nesta página em 23/12/2026</li>
                     </ul>
                 </div>
             </div>
@@ -574,12 +606,14 @@
                     <h4 style="color: #ed8936; margin-bottom: 15px;">🔍 Respaldo Legal</h4>
                     <p>Este sistema calcula valores com base nas seguintes disposições legais:</p>
                     <ul style="margin: 15px 0 15px 30px;">
-                        <li>Lei Federal que regulamenta o trabalho extraordinário</li>
-                        <li>Legislação específica sobre adicional noturno</li>
-                        <li>Portarias internas de remuneração</li>
-                        <li>Convenções coletivas aplicáveis</li>
+                        <li><strong>Hora extra:</strong> Lei Estadual nº 7.990/2001, art. 108: serviço extraordinário com acréscimo de 50% sobre a hora normal, calculada sobre soldo + GAP. Decreto Estadual nº 8.095/2002, art. 7º, regulamenta a base e o coeficiente conforme a jornada de 30h ou 40h semanais. Para jornada de 40h, a jurisprudência do TJBA/STJ usa divisor mensal de 200 horas.</li>
+                        <li><strong>Adicional noturno:</strong> Lei Estadual nº 7.990/2001, art. 109: serviço entre 22h e 5h com acréscimo de 50%; no serviço extraordinário noturno, o acréscimo incide sobre a remuneração da hora extra. Por isso, nesta tabela, HE noturna = HE diurna + adicional HE noturna.</li>
+                        <li><strong>VD:</strong> é a rubrica administrativa de Valor Diário/VD Evento usada pela Administração para certos serviços. Não foi localizada lei estadual específica criando o VD como substituto geral da hora extra; há decisões do TJBA reconhecendo diferenças quando serviço extraordinário foi pago por VD abaixo da hora extra do art. 108. Nesta calculadora, VD é tratado pelo valor-hora da tabela, sem presumir que ele seja juridicamente igual à HE.</li>
+                        <li><strong>Soldo e GAP:</strong> valores remuneratórios atuais decorrem da Lei Estadual nº 14.890/2025. A tabela de HE desta página confere, para os postos/graduações principais, com soldo + GAP referência V, divisor 200 e acréscimo de 50%; quem está em outra referência de GAP deve conferir o contracheque.</li>
+                        <li><strong>IRRF:</strong> não é 27,5% fixo sobre HE. É imposto progressivo sobre a base mensal de rendimentos tributáveis, com deduções legais ou desconto simplificado e, em 2026, redução para rendimentos tributáveis de até R$ 7.350,00 conforme a Receita Federal.</li>
+                        <li><strong>Previdência:</strong> horas extras são verba transitória e não incorporável; pelo Tema 163 do STF, não deve incidir contribuição previdenciária sobre verba não incorporável aos proventos. O contracheque concreto prevalece para conferir rubricas e descontos.</li>
                     </ul>
-                    <p><strong>Período Noturno:</strong> Considerado das 22h às 5h com acréscimo legal.</p>
+                    <p><strong>Período noturno:</strong> das 22h às 5h.</p>
                 </div>
 
                 <div class="info-text">
@@ -588,7 +622,7 @@
                         <li>Selecione sua graduação/posto</li>
                         <li>Informe as horas extras diurnas trabalhadas</li>
                         <li>Informe as horas extras noturnas (das 22h às 5h)</li>
-                        <li>Informe a quantidade de diárias diurnas e noturnas</li>
+                        <li>Informe as horas em VD diurno e noturno</li>
                         <li>Clique em "CALCULAR HORAS EXTRAS"</li>
                     </ol>
                 </div>
@@ -616,22 +650,40 @@
     <script>
         // Tabela de valores
         const tabelaValores = {
-            'CEL PM': { he: [113.29, 56.54], vd: [67.94, 81.48] },
-            'TC PM': { he: [103.10, 51.55], vd: [66.13, 79.73] },
-            'MAJ PM': { he: [94.85, 47.43], vd: [65.57, 78.66] },
-            'CAP PM': { he: [78.18, 39.09], vd: [65.40, 78.40] },
-            'TEN PM': { he: [65.77, 32.89], vd: [64.90, 77.69] },
-            'ASP PM': { he: [42.02, 21.01], vd: [45.16, 54.18] },
-            'AL OF PM': { he: [0, 0], vd: [36.19, 43.40] },
-            'ST PM': { he: [41.31, 20.65], vd: [33.83, 40.61] },
-            'SGT PM': { he: [38.47, 19.24], vd: [28.03, 33.83] },
-            'CB PM': { he: [35.39, 17.70], vd: [26.72, 32.29] },
-            'SD PM': { he: [33.35, 16.68], vd: [26.72, 32.29] },
-            'AL SD PM': { he: [0, 0], vd: [26.72, 32.29] },
-            'FUNC CIVIL': { he: [0, 0], vd: [26.72, 32.29] }
+            'CEL PM': { he: [130.46, 65.23], vd: [70.83, 84.95] },
+            'TEN CEL PM': { he: [118.70, 59.35], vd: [68.95, 82.71] },
+            'MAJ PM': { he: [109.17, 54.59], vd: [68.36, 82.01] },
+            'CAP PM': { he: [89.95, 44.98], vd: [68.19, 81.74] },
+            'TEN PM': { he: [75.36, 37.68], vd: [67.66, 81.18] },
+            'ASP OF PM': { he: [45.25, 22.63], vd: [47.08, 56.49] },
+            'AL OF PM 1 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+            'AL OF PM 2 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+            'AL OF PM 3 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+            'SUB TEN PM': { he: [44.44, 22.22], vd: [35.27, 42.34] },
+            'SGT PM': { he: [41.18, 20.59], vd: [30.61, 36.97] },
+            'CB PM': { he: [37.71, 18.86], vd: [29.22, 35.27] },
+            'SD PM': { he: [35.39, 17.70], vd: [27.86, 33.67] },
+            'AL SD PM': { he: [0, 0], vd: [0, 0] },
+            'ALUNO OFICIAL - CFTA PM - ST': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+            'ALUNO OFICIAL - CFOA PM - SGT': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+            'ALUNO OFICIAL - CFOA PM - ST': { he: [45.00, 22.50], vd: [37.73, 45.25] }
         };
 
-        const IRRF_PERCENTUAL = 27.5; // 27,5% de imposto de renda
+        function impostoMensal2026(rendimentosTributaveis, previdenciaDedutivel, dependentes) {
+            const deducoesLegais = previdenciaDedutivel + (dependentes * 189.59);
+            const deducao = Math.max(deducoesLegais, 607.20);
+            const base = Math.max(0, rendimentosTributaveis - deducao);
+            let imposto = 0;
+            if (base > 4664.68) imposto = base * 0.275 - 908.73;
+            else if (base > 3751.05) imposto = base * 0.225 - 675.49;
+            else if (base > 2826.65) imposto = base * 0.15 - 394.16;
+            else if (base > 2428.80) imposto = base * 0.075 - 182.16;
+            imposto = Math.max(0, imposto);
+            let reducao = 0;
+            if (rendimentosTributaveis <= 5000) reducao = Math.min(imposto, 312.89);
+            else if (rendimentosTributaveis <= 7350) reducao = Math.max(0, 978.62 - (0.133145 * rendimentosTributaveis));
+            return Math.max(0, imposto - Math.min(imposto, reducao));
+        }
 
         function formatarMoeda(valor) {
             return 'R$ ' + valor.toFixed(2).replace('.', ',');
@@ -658,10 +710,10 @@
             // Hora Extra Noturna: valor base + adicional noturno
             const totalHENoturna = heNoturna * (valores.he[0] + valores.he[1]);
             
-            // Valor Diário Diurno: apenas o valor base
+            // VD Diurno (horas × valor-hora): apenas o valor base
             const totalVDNormal = vdNormal * valores.vd[0];
             
-            // Valor Diário Noturno: usa apenas o valor do VL-AN (já é o valor final) - CORREÇÃO AQUI
+            // VD Noturno (horas × valor-hora): usa apenas o valor do VL-AN (já é o valor final) - CORREÇÃO AQUI
             const totalVDNoturno = vdNoturno * valores.vd[1];
             
             // Totais por categoria
@@ -669,8 +721,13 @@
             const totalVD = totalVDNormal + totalVDNoturno;
             const totalBruto = totalHE + totalVD;
             
-            // Cálculo do IRRF (apenas sobre Horas Extras)
-            const irrfHE = totalHE * (IRRF_PERCENTUAL / 100);
+            // IRRF incremental estimado: diferença do imposto mensal com e sem HE/VD.
+            const rendimentosMes = parseFloat(document.getElementById('rendimentos_mes').value) || 0;
+            const previdenciaMes = parseFloat(document.getElementById('previdencia_mes').value) || 0;
+            const dependentes = parseInt(document.getElementById('dependentes').value) || 0;
+            const irrfHE = rendimentosMes > 0
+                ? Math.max(0, impostoMensal2026(rendimentosMes + totalBruto, previdenciaMes, dependentes) - impostoMensal2026(rendimentosMes, previdenciaMes, dependentes))
+                : 0;
             const totalLiquido = totalBruto - irrfHE;
 
             // Exibir resultados - Proventos
