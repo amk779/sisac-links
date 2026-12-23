@@ -1,519 +1,216 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Painel de Atalhos de Consulta Profissional">
-  <title>PAC - Painel de Atalhos de Consulta</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      /* Paleta Tática e Profissional */
-      --primary-color: #0d1b2a; /* Azul marinho muito escuro */
-      --primary-light: #1b263b; /* Azul marinho médio */
-      --accent-color: #415a77; /* Azul acinzentado para destaques */
-      --background-color: #f4f6f8; /* Fundo cinza muito claro e neutro */
-      --surface-color: #ffffff; /* Fundo dos cards */
-      --text-main: #1e293b; /* Quase preto para leitura confortável */
-      --text-muted: #64748b; /* Cinza para textos secundários */
-      --border-color: #e2e8f0;
-      
-      --danger-bg: #1e1e1e; /* Fundo escuro para o alerta */
-      --danger-text: #ef4444; /* Vermelho alerta */
-      --danger-border: #dc2626;
-
-      --font-family: 'Inter', sans-serif;
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-      
-      --transition: all 0.2s ease;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-family);
-      background-color: var(--background-color);
-      color: var(--text-main);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Cabeçalho Compacto e Oficial */
-    .header-bar {
-      background-color: var(--primary-color);
-      color: #ffffff;
-      padding: 1.25rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: var(--shadow-md);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .header-brand i {
-      font-size: 1.75rem;
-      color: #778da9;
-    }
-
-    .brand-titles h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin: 0;
-    }
-
-    .brand-titles span {
-      font-size: 0.75rem;
-      color: #778da9;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .developer-tag {
-      text-align: right;
-    }
-
-    .developer-tag .author {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #e0e1dd;
-    }
-
-    .developer-tag .disclaimer {
-      font-size: 0.7rem;
-      color: #778da9;
-      display: block;
-    }
-
-    /* Container Principal */
-    .main-content {
-      max-width: 1100px;
-      margin: 2.5rem auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Seções (Categorias) */
-    .category-section {
-      margin-bottom: 2.5rem;
-    }
-
-    .category-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--primary-color);
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* Grid e Cards de Atalhos */
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1rem;
-      list-style: none;
-    }
-
-    .card-link {
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 1.25rem;
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      color: var(--text-main);
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Linha lateral que aparece no Hover - Efeito discreto e profissional */
-    .card-link::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 4px;
-      background-color: var(--primary-light);
-      transform: scaleY(0);
-      transition: transform 0.2s ease;
-    }
-
-    .card-link:hover, .card-link:focus-within {
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
-    }
-
-    .card-link:hover::before, .card-link:focus-within::before {
-      transform: scaleY(1);
-    }
-
-    .card-icon {
-      font-size: 1.25rem;
-      color: var(--accent-color);
-      width: 40px;
-      text-align: center;
-      margin-right: 1rem;
-    }
-
-    .card-content {
-      flex-grow: 1;
-    }
-
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      display: block;
-    }
-
-    .card-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-      display: block;
-    }
-
-    /* Tooltip de Ajuda (Como encontrar IMEI) */
-    .help-trigger {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 0.5rem;
-      font-size: 1.1rem;
-      transition: var(--transition);
-    }
-
-    .help-trigger:hover {
-      color: var(--primary-color);
-    }
-
-    .tooltip-wrapper {
-      position: relative;
-    }
-
-    .tooltip-box {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 5px);
-      width: 280px;
-      background-color: var(--primary-color);
-      color: #fff;
-      padding: 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-10px);
-      transition: var(--transition);
-      z-index: 50;
-    }
-
-    .tooltip-wrapper.active .tooltip-box {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .tooltip-box strong {
-      color: #fbbf24; /* Amarelo ouro suave */
-    }
-
-    /* Banner de Alerta de Segurança */
-    .security-banner {
-      background-color: var(--danger-bg);
-      border-left: 4px solid var(--danger-border);
-      padding: 1.5rem;
-      border-radius: var(--radius-sm);
-      margin-top: 3rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-    }
-
-    .security-banner i {
-      color: var(--danger-text);
-      font-size: 1.5rem;
-      margin-top: 0.2rem;
-    }
-
-    .security-text h3 {
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-      letter-spacing: 0.5px;
-    }
-
-    .security-text p {
-      color: #a1a1aa;
-      font-size: 0.85rem;
-    }
-
-    /* Rodapé */
-    .main-footer {
-      text-align: center;
-      padding: 2rem;
-      margin-top: 2rem;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    @media (max-width: 768px) {
-      .header-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        padding: 1rem;
-      }
-      .developer-tag {
-        text-align: left;
-      }
-      .security-banner {
-        flex-direction: column;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Atalhos de consulta usados no serviço: IMEI, armas, processos, mandados e plataformas da PMBA.">
+<title>PAC · Painel de Atalhos de Consulta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1b2a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1b2a; --navy-2:#1b263b; --accent:#415a77;
+  --bg:#f4f6f8; --surface:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+svg.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.header-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:26px;height:26px;color:#9db4cc}
+.brand h1{font-size:1.15rem;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.brand span{display:block;font-size:.72rem;font-weight:500;color:#9db4cc;letter-spacing:.06em;text-transform:uppercase}
+.credit{text-align:right;font-size:.8rem;color:#cbd5e1}
+.credit small{display:block;font-size:.72rem;color:#8fa3ba}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 8px}
+.search{position:relative;margin-bottom:30px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.search input{width:100%;min-height:52px;padding:12px 16px 12px 46px;font:inherit;font-size:1rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(65,90,119,.15)}
+.no-result{display:none;padding:28px 0 8px;color:var(--muted);font-size:.95rem}
+section{margin-bottom:34px}
+section[hidden],li[hidden]{display:none}
+h2{font-size:1rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:9px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+h2 svg{width:19px;height:19px;color:var(--accent)}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:flex;align-items:center;gap:14px;min-height:72px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;transition:border-color .15s}
+.card:hover{border-color:#b6c4d4}
+.card .ic{color:var(--accent)}
+.card-text{flex:1;min-width:0}
+.card-title{display:block;font-weight:600;font-size:.95rem}
+.card-desc{display:block;font-size:.82rem;color:var(--muted);margin-top:1px}
+.ext{width:16px;height:16px;color:#a8b8c9}
+.card-wrap{position:relative;display:flex}
+.card-wrap .card{flex:1;padding-right:56px}
+.help{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.help:hover{color:var(--navy)}
+.help svg{width:19px;height:19px}
+.tooltip{position:absolute;right:8px;top:calc(100% + 6px);width:min(280px,86vw);background:var(--navy);color:#e8eef5;padding:14px 16px;border-radius:var(--radius);font-size:.86rem;z-index:30;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.tooltip strong{color:#fff}
+.tooltip code{font-family:inherit;font-weight:600;color:#fff}
+.card-wrap.open .tooltip{opacity:1;visibility:visible;transform:none}
+footer{max-width:1100px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:640px){
+  .header-in{padding:12px 16px}
+  .credit{text-align:left}
+  main{padding:20px 16px 4px}
+  .grid{grid-template-columns:1fr}
+  footer{padding:20px 16px 30px}
+}
+</style>
 </head>
 <body>
 
-  <!-- Cabeçalho -->
-  <header class="header-bar">
-    <div class="header-brand">
-      <i class="fas fa-shield-halved"></i>
-      <div class="brand-titles">
-        <h1>PAC</h1>
-        <span>Painel de Atalhos de Consulta</span>
-      </div>
-    </div>
-    <div class="developer-tag">
-      <span class="author">DESENVOLVIDO POR SD PM MIKAEL - 1ªCIPM</span>
-      <span class="disclaimer">Ferramenta independente. Sem vínculo institucional direto.</span>
-    </div>
-  </header>
+<header>
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="PAC, página inicial">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg>
+      <span><h1>PAC</h1><span>Painel de Atalhos de Consulta</span></span>
+    </a>
+    <p class="credit">SD PM Mikael, 1ª CIPM<small>Ferramenta independente, sem vínculo institucional.</small></p>
+  </div>
+</header>
 
-  <!-- Conteúdo Central -->
-  <main class="main-content">
+<main>
+  <div class="search">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="busca" placeholder="Buscar atalho: IMEI, mandado, escala..." aria-label="Buscar atalho" autocomplete="off">
+  </div>
+  <p class="no-result" id="sem-resultado">Nenhum atalho com esse nome.</p>
 
-    <!-- Categoria: Consultas Online -->
-    <section class="category-section">
-      <h2 class="category-title"><i class="fas fa-search"></i> Consultas Externas</h2>
-      <ul class="links-grid">
-        <li>
-          <div class="card-link" style="cursor: default;">
-            <i class="fas fa-mobile-screen card-icon"></i>
-            <a href="https://www.consultaserialaparelho.com.br/public-web/home" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; flex-grow: 1;">
-              <span class="card-title">Restrições de Celular (IMEI)</span>
-              <span class="card-desc">Consulta de furto/roubo de aparelhos</span>
-            </a>
-            <div class="tooltip-wrapper">
-              <button class="help-trigger"><i class="fas fa-info-circle"></i></button>
-              <div class="tooltip-box">
-                <strong>Localizar IMEI:</strong><br>
-                📱 Disque <strong>*#06#</strong><br>
-                ⚙️ Ajustes/Configurações > Sobre o Telefone
-              </div>
-            </div>
+  <section data-cat>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Consultas externas</h2>
+    <ul class="grid">
+      <li>
+        <div class="card-wrap">
+          <a class="card" href="https://www.consultaserialaparelho.com.br/public-web/home" target="_blank" rel="noopener noreferrer">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+            <span class="card-text"><span class="card-title">Restrições de Celular (IMEI)</span><span class="card-desc">Consulta de furto/roubo de aparelhos</span></span>
+          </a>
+          <button class="help" type="button" aria-label="Como encontrar o IMEI" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          </button>
+          <div class="tooltip" role="note">
+            <strong>Para achar o IMEI:</strong><br>
+            Disque <code>*#06#</code> no aparelho, ou abra Ajustes, Sobre o telefone.
           </div>
-        </li>
-        <li>
-          <a href="http://consultasigap.sistemas.pm.ba.gov.br/index.php" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-file-invoice card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Consulta CRARF</span>
-              <span class="card-desc">Certificado de Registro de Arma</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="https://consultapublicapje.tjba.jus.br/pje/ConsultaPublica/listView.seam" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-scale-balanced card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">PJe TJBA</span>
-              <span class="card-desc">Processos e Inquéritos</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="https://servicos.dpf.gov.br/sinarm-internet/faces/publico/confirmarAutenticidadeDocumento/confAutenticidade.seam" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-crosshairs card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">SINARM (Polícia Federal)</span>
-              <span class="card-desc">Consulta de Arma de Fogo</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="https://portalbnmp.cnj.jus.br/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-file-signature card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">BNMP - CNJ</span>
-              <span class="card-desc">Banco Nacional de Mandados de Prisão</span>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
+        </div>
+      </li>
+      <li><a class="card" href="http://consultasigap.sistemas.pm.ba.gov.br/index.php" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        <span class="card-text"><span class="card-title">Consulta CRARF</span><span class="card-desc">Certificado de Registro de Arma</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="https://consultapublicapje.tjba.jus.br/pje/ConsultaPublica/listView.seam" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg>
+        <span class="card-text"><span class="card-title">PJe TJBA</span><span class="card-desc">Processos e Inquéritos</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="https://servicos.dpf.gov.br/sinarm-internet/faces/publico/confirmarAutenticidadeDocumento/confAutenticidade.seam" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.6"/></svg>
+        <span class="card-text"><span class="card-title">SINARM (Polícia Federal)</span><span class="card-desc">Consulta de Arma de Fogo</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="https://portalbnmp.cnj.jus.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5c1.5-2.5 2.5-2.5 3.5 0s2 2.5 3.5 0"/></svg>
+        <span class="card-text"><span class="card-title">BNMP - CNJ</span><span class="card-desc">Banco Nacional de Mandados de Prisão</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+    </ul>
+  </section>
 
-    <!-- Categoria: Plataformas Internas -->
-    <section class="category-section">
-      <h2 class="category-title"><i class="fas fa-network-wired"></i> Plataformas PMBA</h2>
-      <ul class="links-grid">
-        <li>
-          <a href="https://rhbahia.ba.gov.br/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-id-card card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">RH Bahia</span>
-              <span class="card-desc">Portal do Servidor</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="http://intranet.pm.ba.gov.br/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-server card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Intranet PMBA</span>
-              <span class="card-desc">Acesso restrito à rede</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="http://www.pm.ba.gov.br/category/pmba/publicacao/boletim-geral-ostensivo/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-bullhorn card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">BGO PMBA</span>
-              <span class="card-desc">Boletim Geral Ostensivo</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="http://escala.sistemas.pm.ba.gov.br/consultaEscalaIndividual.jsf" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-calendar-days card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Escalas PMBA</span>
-              <span class="card-desc">Consulta de serviço individual</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="calculadorahe.html" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-calculator card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Cálculo de H.E. e V.D.</span>
-              <span class="card-desc">Calculadora de Horas Extras local</span>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
+  <section data-cat>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Plataformas PMBA</h2>
+    <ul class="grid">
+      <li><a class="card" href="https://rhbahia.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16.5c.6-1.3 1.5-2 2.7-2s2.1.7 2.7 2M14.5 10h4M14.5 14h4"/></svg>
+        <span class="card-text"><span class="card-title">RH Bahia</span><span class="card-desc">Portal do Servidor</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="http://intranet.pm.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+        <span class="card-text"><span class="card-title">Intranet PMBA</span><span class="card-desc">Acesso restrito à rede</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="http://www.pm.ba.gov.br/category/pmba/publicacao/boletim-geral-ostensivo/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4l11 5V5z"/><path d="M15 8.5a4 4 0 0 1 0 7"/><path d="M7 14.5V18a2 2 0 0 0 4 0v-2.2"/></svg>
+        <span class="card-text"><span class="card-title">BGO PMBA</span><span class="card-desc">Boletim Geral Ostensivo</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="http://escala.sistemas.pm.ba.gov.br/consultaEscalaIndividual.jsf" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <span class="card-text"><span class="card-title">Escalas PMBA</span><span class="card-desc">Consulta de serviço individual</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="calculadorahe.html">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>
+        <span class="card-text"><span class="card-title">Cálculo de H.E. e V.D.</span><span class="card-desc">Calculadora de Horas Extras local</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+    </ul>
+  </section>
 
-    <!-- Categoria: Segurança Pública -->
-    <section class="category-section">
-      <h2 class="category-title"><i class="fas fa-building-shield"></i> Secretaria de Segurança Pública</h2>
-      <ul class="links-grid">
-        <li>
-          <a href="https://www.delegaciadigital.ssp.ba.gov.br/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-desktop card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Delegacia Digital</span>
-              <span class="card-desc">Registro online de ocorrências</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="http://www.portalssp.ba.gov.br/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-globe card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Portal SSP-BA</span>
-              <span class="card-desc">Página principal da secretaria</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="http://desaparecidos.policiacivil.ba.gov.br/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-user-minus card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Pessoas Desaparecidas</span>
-              <span class="card-desc">Banco de dados PC-BA</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="https://disquedenuncia.ssp.ba.gov.br/baralho-do-crime/" class="card-link" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-layer-group card-icon"></i>
-            <div class="card-content">
-              <span class="card-title">Baralho do Crime</span>
-              <span class="card-desc">Alvos prioritários da SSP-BA</span>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
+  <section data-cat>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M2.5 21h19M9.5 21v-6h5v6"/></svg>Secretaria de Segurança Pública</h2>
+    <ul class="grid">
+      <li><a class="card" href="https://www.delegaciadigital.ssp.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>
+        <span class="card-text"><span class="card-title">Delegacia Digital</span><span class="card-desc">Registro online de ocorrências</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="http://www.portalssp.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span class="card-text"><span class="card-title">Portal SSP-BA</span><span class="card-desc">Página principal da secretaria</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="http://desaparecidos.policiacivil.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.2 0 2.3.3 3.2.8M16.5 16.5l5 5M21.5 16.5l-5 5"/></svg>
+        <span class="card-text"><span class="card-title">Pessoas Desaparecidas</span><span class="card-desc">Banco de dados PC-BA</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li><a class="card" href="https://disquedenuncia.ssp.ba.gov.br/baralho-do-crime/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        <span class="card-text"><span class="card-title">Baralho do Crime</span><span class="card-desc">Alvos prioritários da SSP-BA</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+    </ul>
+  </section>
+</main>
 
-    <!-- Banner de Segurança Restrito -->
-    <div class="security-banner">
-      <i class="fas fa-triangle-exclamation"></i>
-      <div class="security-text">
-        <h3>AMBIENTE DE ACESSO RESTRITO</h3>
-        <p>Este painel consolida ferramentas de uso operacional. O acesso às plataformas finais listadas exige credenciais próprias e é monitorado pelos respectivos órgãos em conformidade com as diretrizes de segurança da informação e a LGPD (Lei nº 13.709/2018).</p>
-      </div>
-    </div>
+<footer>
+  <span>PAC · Painel de Atalhos de Consulta</span>
+  <span>Feito por SD PM Mikael, 1ª CIPM. Ferramenta independente, sem vínculo institucional.</span>
+</footer>
 
-  </main>
-
-  <footer class="main-footer">
-    <p>&copy; 2026 PAC - Painel de Atalhos de Consulta. Interface de apoio tático.</p>
-  </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Script simplificado e mais rápido para os tooltips
-      const tooltipWrappers = document.querySelectorAll('.tooltip-wrapper');
-      
-      document.addEventListener('click', (e) => {
-        let isClickInsideTooltip = false;
-        
-        tooltipWrappers.forEach(wrapper => {
-          if (wrapper.contains(e.target)) {
-            isClickInsideTooltip = true;
-            wrapper.classList.toggle('active');
-          } else {
-            wrapper.classList.remove('active');
-          }
-        });
+<script>
+(function(){
+  var input=document.getElementById('busca');
+  var empty=document.getElementById('sem-resultado');
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  input.addEventListener('input',function(){
+    var q=norm(input.value.trim());
+    var any=false;
+    document.querySelectorAll('section[data-cat]').forEach(function(sec){
+      var visible=0;
+      sec.querySelectorAll('li').forEach(function(li){
+        var match=!q||norm(li.textContent).indexOf(q)>-1;
+        li.hidden=!match;
+        if(match)visible++;
       });
+      sec.hidden=visible===0;
+      if(visible)any=true;
     });
-  </script>
+    empty.style.display=any?'none':'block';
+  });
+
+  var wrap=document.querySelector('.card-wrap');
+  var btn=wrap.querySelector('.help');
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=wrap.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('click',function(e){
+    if(!wrap.contains(e.target)){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  });
+})();
+</script>
 </body>
 </html>

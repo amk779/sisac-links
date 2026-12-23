@@ -1,745 +1,379 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SISAC - Sistema de Cálculo de Adicionais</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a2d57, #2c5282, #1a365d);
-            color: #333;
-            min-height: 100vh;
-            padding: 20px;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #2c5282, #1a365d);
-            color: white;
-            padding: 25px;
-            text-align: center;
-            border-bottom: 5px solid #3182ce;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .header h2 {
-            font-size: 18px;
-            font-weight: 300;
-            opacity: 0.9;
-        }
-
-        .content {
-            padding: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #2c5282;
-        }
-
-        select, input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s;
-            background: white;
-        }
-
-        select:focus, input:focus {
-            outline: none;
-            border-color: #3182ce;
-            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
-        }
-
-        .calculator-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        @media (max-width: 768px) {
-            .calculator-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .result-section {
-            background: #f7fafc;
-            padding: 25px;
-            border-radius: 10px;
-            border-left: 5px solid #3182ce;
-            margin-top: 20px;
-        }
-
-        .result-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .result-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .total {
-            font-size: 20px;
-            font-weight: bold;
-            color: #1a365d;
-            background: #ebf8ff;
-            padding: 18px;
-            border-radius: 8px;
-            margin-top: 15px;
-            border: 2px solid #bee3f8;
-        }
-
-        .total-liquido {
-            font-size: 22px;
-            font-weight: bold;
-            color: #2d3748;
-            background: #c6f6d5;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 15px;
-            border: 2px solid #9ae6b4;
-        }
-
-        .btn {
-            padding: 15px 30px;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            border: none;
-            transition: all 0.3s;
-            font-weight: 600;
-        }
-
-        .btn-primary {
-            background: #3182ce;
-            color: white;
-            width: 100%;
-        }
-
-        .btn-primary:hover {
-            background: #2c5282;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(49, 130, 206, 0.3);
-        }
-
-        .info-text {
-            background: #f0fff4;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 25px;
-            border-left: 4px solid #48bb78;
-        }
-
-        .legal-text {
-            background: #fffaf0;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-            border-left: 4px solid #ed8936;
-            font-size: 14px;
-        }
-
-        .disclaimer {
-            background: #fed7d7;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
-            border-left: 4px solid #e53e3e;
-            font-size: 14px;
-        }
-
-        .test-warning {
-            background: #fff3cd;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
-            border-left: 4px solid #ffc107;
-            font-size: 14px;
-            color: #856404;
-        }
-
-        .tax-visual {display:flex;height:34px;border-radius:8px;overflow:hidden;margin:15px 0 8px;font-weight:700;color:white;font-size:14px}
-        .tax-net {background:#38a169;display:flex;align-items:center;justify-content:center;width:72.5%}
-        .tax-cut {background:#e53e3e;display:flex;align-items:center;justify-content:center;width:27.5%}
-        .tax-rule {background:#ebf8ff;border-left:4px solid #3182ce;padding:14px 16px;border-radius:8px;margin:20px 0;font-size:15px}
-        .hidden {
-            display: none;
-        }
-
-        .tabs {
-            display: flex;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .tab {
-            padding: 15px 25px;
-            cursor: pointer;
-            background: #f7fafc;
-            border: none;
-            font-weight: 600;
-            color: #4a5568;
-            transition: all 0.3s;
-        }
-
-        .tab.active {
-            background: #3182ce;
-            color: white;
-            border-radius: 8px 8px 0 0;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        /* ESTILOS DAS TABELAS MELHORADOS PARA MOBILE */
-        .tables-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .tables-grid {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-        }
-
-        .table-container {
-            background: #f7fafc;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #e2e8f0;
-        }
-
-        .table-title {
-            background: #3182ce;
-            color: white;
-            padding: 15px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        .table-scroll-container {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 300px; /* Garante que a tabela tenha largura mínima */
-        }
-
-        th, td {
-            padding: 12px 10px;
-            text-align: left;
-            border-bottom: 1px solid #e2e8f0;
-            white-space: nowrap;
-            font-size: 14px;
-        }
-
-        th {
-            background: #edf2f7;
-            font-weight: 600;
-            color: #2d3748;
-            position: sticky;
-            left: 0;
-            z-index: 1;
-        }
-
-        /* Para mobile: ajusta o tamanho das colunas */
-        @media (max-width: 480px) {
-            th, td {
-                padding: 10px 8px;
-                font-size: 13px;
-            }
-            
-            .table-title {
-                padding: 12px;
-                font-size: 15px;
-            }
-            
-            table {
-                min-width: 280px;
-            }
-        }
-
-        /* Para telas muito pequenas, permite quebra de texto */
-        @media (max-width: 360px) {
-            th, td {
-                white-space: normal;
-                padding: 8px 6px;
-                font-size: 12px;
-            }
-            
-            table {
-                min-width: 260px;
-            }
-        }
-
-        tr:hover {
-            background: #ebf8ff;
-        }
-
-        .negative {
-            color: #e53e3e;
-            font-weight: 600;
-        }
-
-        .breakdown {
-            background: #f7fafc;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 10px 0;
-            border-left: 3px solid #a0aec0;
-        }
-
-        /* Indicador de scroll para mobile */
-        .scroll-indicator {
-            display: none;
-            text-align: center;
-            padding: 8px;
-            background: #e2e8f0;
-            color: #4a5568;
-            font-size: 12px;
-            font-style: italic;
-        }
-
-        @media (max-width: 768px) {
-            .scroll-indicator {
-                display: block;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Calculadora de hora extra e VD da PMBA: escolha o posto ou graduação, informe as horas e veja bruto e líquido.">
+<title>Calculadora HE e VD · PAC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1b2a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1b2a; --navy-2:#1b263b; --accent:#415a77;
+  --bg:#f4f6f8; --surface:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --green:#2f7d4f; --red:#b3402f; --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+svg.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.header-in{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand svg{width:26px;height:26px;color:#9db4cc}
+.brand h1{font-size:1.15rem;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.brand span{display:block;font-size:.72rem;font-weight:500;color:#9db4cc;letter-spacing:.06em;text-transform:uppercase}
+.credit{text-align:right;font-size:.8rem;color:#cbd5e1}
+.credit small{display:block;font-size:.72rem;color:#8fa3ba}
+main{max-width:900px;margin:0 auto;padding:26px 20px 8px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:500}
+.back svg{width:17px;height:17px}
+h2.page{font-size:1.35rem;font-weight:700;color:var(--navy);margin:2px 0 4px}
+.lede{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:22px;overflow-x:auto}
+.tab{appearance:none;border:0;background:none;font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);min-height:48px;padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+.panel[hidden]{display:none}
+.tax-rule{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:14px 16px;font-size:.92rem;margin-bottom:22px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.9rem;color:var(--navy-2);margin-bottom:7px}
+select,input[type=number]{width:100%;min-height:52px;padding:12px 14px;font:inherit;font-size:1rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+select:focus,input[type=number]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(65,90,119,.15)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.result{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:22px}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.total-label{font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.total-value{font-size:1.7rem;font-weight:700;color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums}
+.total-value.net{color:var(--green)}
+.tax-visual{display:flex;height:32px;border-radius:8px;overflow:hidden;margin:18px 0 8px;font-weight:600;color:#fff;font-size:.84rem}
+.tax-net{background:var(--green);display:flex;align-items:center;justify-content:center;width:72.5%}
+.tax-cut{background:var(--red);display:flex;align-items:center;justify-content:center;width:27.5%}
+.note{font-size:.86rem;color:var(--muted)}
+details{margin-top:16px;border-top:1px solid var(--border);padding-top:6px}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:.92rem;color:var(--navy-2);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:17px;height:17px;transition:transform .15s}
+details[open] summary svg{transform:rotate(90deg)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.93rem}
+.row:last-child{border-bottom:0}
+.row span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.negative{color:var(--red)}
+h3.sec{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:14px}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.table-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.table-box h4{font-size:.88rem;font-weight:600;color:var(--navy);padding:13px 16px;border-bottom:1px solid var(--border)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;background:#f8fafc}
+tbody tr:last-child td{border-bottom:0}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+.legend{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:16px;font-size:.9rem}
+.legend ul{margin:8px 0 0 18px}
+.prose{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;font-size:.94rem}
+.prose h4{font-size:.98rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+.prose ul,.prose ol{margin:10px 0 10px 20px}
+.prose li{margin-bottom:8px}
+footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:680px){
+  .header-in{padding:12px 16px}
+  .credit{text-align:left}
+  main{padding:18px 16px 4px}
+  .grid,.tables{grid-template-columns:1fr}
+  .total-value{font-size:1.45rem}
+  footer{padding:20px 16px 30px}
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>SISAC</h1>
-            <h2>Calculadora de Horas Extras</h2>
-        </div>
 
-        <div class="content">
-            <div class="test-warning">
-                <strong>🔬 SISTEMA EM FASE DE TESTES</strong> - Possíveis incongruências podem ser relatadas à equipe de desenvolvimento. 
-                Os valores são estimativas e sujeitos a confirmação.
-            </div>
+<header>
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="PAC, página inicial">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg>
+      <span><h1>PAC</h1><span>Painel de Atalhos de Consulta</span></span>
+    </a>
+    <p class="credit">SD PM Mikael, 1ª CIPM<small>Ferramenta independente, sem vínculo institucional.</small></p>
+  </div>
+</header>
 
-            <div class="tabs">
-                <button class="tab active" onclick="openTab('calculadora')">Calculadora</button>
-                <button class="tab" onclick="openTab('tabelas')">Tabelas de Valores</button>
-                <button class="tab" onclick="openTab('informacoes')">Informações</button>
-            </div>
+<main>
+  <a class="back" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar aos atalhos</a>
+  <h2 class="page">Calculadora de HE e VD</h2>
+  <p class="lede">Escolha o posto ou graduação, informe as horas e veja o resultado na hora.</p>
 
-            <!-- ABA CALCULADORA -->
-            <div id="calculadora" class="tab-content active">
-                <div class="tax-rule"><strong>Imposto padrão: 27,5%.</strong> A calculadora considera o caso comum do policial que tira extra: o salário já ocupa as faixas baixas do IRRF e a HE/VD entra por cima, na faixa marginal de 27,5% da tabela progressiva de 2026, com a redução da Lei nº 15.270/2025. Por isso já desconta 27,5% automaticamente: <strong>de cada R$ 100 de extra, sobram R$ 72,50</strong>. Quem ainda não chegou nessa faixa pode pagar menos no contracheque.</div>
+  <div class="tabs" role="tablist" aria-label="Seções da calculadora">
+    <button class="tab" role="tab" id="tab-calculadora" aria-controls="calculadora" aria-selected="true">Calculadora</button>
+    <button class="tab" role="tab" id="tab-tabelas" aria-controls="tabelas" aria-selected="false">Tabelas de valores</button>
+    <button class="tab" role="tab" id="tab-informacoes" aria-controls="informacoes" aria-selected="false">Informações</button>
+  </div>
 
-                <div class="form-group">
-                    <label for="posto">Posto/Graduação:</label>
-                    <select id="posto">
-                        <option value="">Selecione seu posto</option>
-                        <option value="CEL PM">CEL PM</option>
-                        <option value="TEN CEL PM">TEN CEL PM</option>
-                        <option value="MAJ PM">MAJ PM</option>
-                        <option value="CAP PM">CAP PM</option>
-                        <option value="TEN PM">TEN PM</option>
-                        <option value="ASP OF PM">ASP OF PM</option>
-                        <option value="AL OF PM 1 ANO">AL OF PM 1 ANO</option>
-                        <option value="AL OF PM 2 ANO">AL OF PM 2 ANO</option>
-                        <option value="AL OF PM 3 ANO">AL OF PM 3 ANO</option>
-                        <option value="SUB TEN PM">SUB TEN PM</option>
-                        <option value="SGT PM">SGT PM</option>
-                        <option value="CB PM">CB PM</option>
-                        <option value="SD PM">SD PM</option>
-                        <option value="AL SD PM">AL SD PM</option>
-                        <option value="ALUNO OFICIAL - CFTA PM - ST">ALUNO OFICIAL - CFTA PM - ST</option>
-                        <option value="ALUNO OFICIAL - CFOA PM - SGT">ALUNO OFICIAL - CFOA PM - SGT</option>
-                        <option value="ALUNO OFICIAL - CFOA PM - ST">ALUNO OFICIAL - CFOA PM - ST</option>
-                    </select>
-                </div>
+  <section class="panel" id="calculadora" role="tabpanel" aria-labelledby="tab-calculadora">
+    <p class="tax-rule"><strong>Imposto padrão: 27,5%.</strong> A calculadora considera o caso comum do policial que tira extra: o salário já ocupa as faixas baixas do IRRF e a HE/VD entra por cima, na faixa marginal de 27,5% da tabela progressiva de 2026, com a redução da Lei nº 15.270/2025. Por isso já desconta 27,5% automaticamente: <strong>de cada R$ 100 de extra, sobram R$ 72,50</strong>. Quem ainda não chegou nessa faixa pode pagar menos no contracheque.</p>
 
-                <div class="calculator-grid">
-                    <div class="form-group">
-                        <label for="he_normal">Horas Extras Diurnas (HE):</label>
-                        <input type="number" id="he_normal" min="0" value="0" step="0.5">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="he_noturna">Horas Extras Noturnas (HE das 22h às 5h):</label>
-                        <input type="number" id="he_noturna" min="0" value="0" step="0.5">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="vd_normal">Horas em VD Diurno (valor por hora):</label>
-                        <input type="number" id="vd_normal" min="0" value="0" step="0.5">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="vd_noturno">Horas em VD Noturno (valor por hora):</label>
-                        <input type="number" id="vd_noturno" min="0" value="0" step="0.5">
-                    </div>
-                </div>
-
-                <button class="btn btn-primary" onclick="calcularHoras()">CALCULAR</button>
-
-                <div id="resultado" class="result-section hidden">
-                    <h3 style="color: #2c5282; margin-bottom: 20px; text-align: center;">RESULTADO DO CÁLCULO</h3>
-                    
-                    <!-- PROVENTOS -->
-                    <div style="margin-bottom: 20px;">
-                        <h4 style="color: #2c5282; margin-bottom: 15px;">📈 Proventos</h4>
-                        <div class="result-item">
-                            <span>Horas Extras Diurnas:</span>
-                            <span id="total_he_normal">R$ 0,00</span>
-                        </div>
-                        
-                        <div class="result-item">
-                            <span>Horas Extras Noturnas:</span>
-                            <span id="total_he_noturna">R$ 0,00</span>
-                        </div>
-                        
-                        <div class="result-item">
-                            <span>VD Diurno (horas × valor-hora):</span>
-                            <span id="total_vd_normal">R$ 0,00</span>
-                        </div>
-                        
-                        <div class="result-item">
-                            <span>VD Noturno (horas × valor-hora):</span>
-                            <span id="total_vd_noturno">R$ 0,00</span>
-                        </div>
-                    </div>
-
-                    <!-- DESCONTOS -->
-                    <div style="margin-bottom: 20px;">
-                        <h4 style="color: #e53e3e; margin-bottom: 15px;">📉 Descontos</h4>
-                        <div class="result-item">
-                            <span>IRRF estimado (27,5% sobre HE + VD):</span>
-                            <span id="irrf_he" class="negative">R$ 0,00</span>
-                        </div>
-                    </div>
-
-                    <!-- RESUMO -->
-                    <div class="total">
-                        <span>TOTAL BRUTO:</span>
-                        <span id="total_bruto">R$ 0,00</span>
-                    </div>
-
-                    <div class="total-liquido">
-                        <span>TOTAL LÍQUIDO:</span>
-                        <span id="total_liquido">R$ 0,00</span>
-                    </div>
-
-                    <div class="tax-visual" aria-label="De cada 100 reais, 72 reais e 50 centavos ficam líquidos e 27 reais e 50 centavos são imposto estimado">
-                        <div class="tax-net">Líquido 72,5%</div>
-                        <div class="tax-cut">IRRF 27,5%</div>
-                    </div>
-                    <p style="font-size:14px;color:#4a5568;">Estimativa simples. No contracheque, o IRRF é progressivo sobre o mês inteiro e pode variar conforme o total tributável; entre R$ 5.000 e R$ 7.350, a perda gradual da redução pode elevar o desconto marginal para cerca de 40,8%.</p>
-
-                    <!-- DETALHAMENTO DO CÁLCULO -->
-                    <div class="breakdown">
-                        <h4 style="color: #4a5568; margin-bottom: 10px;">🧮 Detalhamento do Cálculo</h4>
-                        <div class="result-item">
-                            <span>Total H.E. (Bruto):</span>
-                            <span id="breakdown_he_bruto">R$ 0,00</span>
-                        </div>
-                        <div class="result-item">
-                            <span>Total V.D. (Bruto):</span>
-                            <span id="breakdown_vd_bruto">R$ 0,00</span>
-                        </div>
-                        <div class="result-item">
-                            <span>IRRF estimado (27,5%):</span>
-                            <span id="breakdown_irrf" class="negative">R$ 0,00</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ABA TABELAS - MELHORADA PARA MOBILE -->
-            <div id="tabelas" class="tab-content">
-                <h3 style="color: #2c5282; margin-bottom: 20px;">Tabelas de Valores de Referência</h3>
-                
-                <div class="scroll-indicator">
-                    📱 Deslize horizontalmente para ver todos os valores
-                </div>
-                
-                <div class="tables-grid">
-                    <div class="table-container">
-                        <div class="table-title">HORAS EXTRAS (HE)</div>
-                        <div class="table-scroll-container">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>POST/GRAD</th>
-                                        <th>VL-HE</th>
-                                        <th>AD. HE NOTURNA</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>CEL PM</td><td>130,46</td><td>65,23</td></tr>
-                                    <tr><td>TEN CEL PM</td><td>118,70</td><td>59,35</td></tr>
-                                    <tr><td>MAJ PM</td><td>109,17</td><td>54,59</td></tr>
-                                    <tr><td>CAP PM</td><td>89,95</td><td>44,98</td></tr>
-                                    <tr><td>TEN PM</td><td>75,36</td><td>37,68</td></tr>
-                                    <tr><td>ASP OF PM</td><td>45,25</td><td>22,63</td></tr>
-                                    <tr><td>AL OF PM 1 ANO</td><td>45,00</td><td>22,50</td></tr>
-                                    <tr><td>AL OF PM 2 ANO</td><td>45,00</td><td>22,50</td></tr>
-                                    <tr><td>AL OF PM 3 ANO</td><td>45,00</td><td>22,50</td></tr>
-                                    <tr><td>SUB TEN PM</td><td>44,44</td><td>22,22</td></tr>
-                                    <tr><td>SGT PM</td><td>41,18</td><td>20,59</td></tr>
-                                    <tr><td>CB PM</td><td>37,71</td><td>18,86</td></tr>
-                                    <tr><td>SD PM</td><td>35,39</td><td>17,70</td></tr>
-                                    <tr><td>AL SD PM</td><td>0,00</td><td>0,00</td></tr>
-                                    <tr><td>ALUNO OFICIAL - CFTA PM - ST</td><td>45,00</td><td>22,50</td></tr>
-                                    <tr><td>ALUNO OFICIAL - CFOA PM - SGT</td><td>45,00</td><td>22,50</td></tr>
-                                    <tr><td>ALUNO OFICIAL - CFOA PM - ST</td><td>45,00</td><td>22,50</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="table-container">
-                        <div class="table-title">VALOR DIÁRIO (VD)</div>
-                        <div class="table-scroll-container">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>POST/GRAD</th>
-                                        <th>VL-VD</th>
-                                        <th>VD NOTURNO</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>CEL PM</td><td>70,83</td><td>84,95</td></tr>
-                                    <tr><td>TEN CEL PM</td><td>68,95</td><td>82,71</td></tr>
-                                    <tr><td>MAJ PM</td><td>68,36</td><td>82,01</td></tr>
-                                    <tr><td>CAP PM</td><td>68,19</td><td>81,74</td></tr>
-                                    <tr><td>TEN PM</td><td>67,66</td><td>81,18</td></tr>
-                                    <tr><td>ASP OF PM</td><td>47,08</td><td>56,49</td></tr>
-                                    <tr><td>AL OF PM 1 ANO</td><td>37,73</td><td>45,25</td></tr>
-                                    <tr><td>AL OF PM 2 ANO</td><td>37,73</td><td>45,25</td></tr>
-                                    <tr><td>AL OF PM 3 ANO</td><td>37,73</td><td>45,25</td></tr>
-                                    <tr><td>SUB TEN PM</td><td>35,27</td><td>42,34</td></tr>
-                                    <tr><td>SGT PM</td><td>30,61</td><td>36,97</td></tr>
-                                    <tr><td>CB PM</td><td>29,22</td><td>35,27</td></tr>
-                                    <tr><td>SD PM</td><td>27,86</td><td>33,67</td></tr>
-                                    <tr><td>AL SD PM</td><td>0,00</td><td>0,00</td></tr>
-                                    <tr><td>ALUNO OFICIAL - CFTA PM - ST</td><td>37,73</td><td>45,25</td></tr>
-                                    <tr><td>ALUNO OFICIAL - CFOA PM - SGT</td><td>37,73</td><td>45,25</td></tr>
-                                    <tr><td>ALUNO OFICIAL - CFOA PM - ST</td><td>37,73</td><td>45,25</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="info-text" style="margin-top: 20px;">
-                    <strong>Legenda:</strong>
-                    <ul style="margin-top: 10px; margin-left: 20px;">
-                        <li><strong>VL-HE:</strong> valor da hora extra diurna, por hora</li>
-                        <li><strong>VL-VD:</strong> valor do VD diurno, por hora de serviço</li>
-                        <li><strong>Adicional HE noturna:</strong> acréscimo por hora extra entre 22h e 5h; <strong>VD noturno</strong> já é o valor-hora final da tabela</li>
-                    <li>Tabela de pagamento atualizada em 15/04/2026 e conferida nesta página em 23/12/2026</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- ABA INFORMAÇÕES -->
-            <div id="informacoes" class="tab-content">
-                <h3 style="color: #2c5282; margin-bottom: 20px;">Informações Legais e Técnicas</h3>
-                
-                <div class="legal-text">
-                    <h4 style="color: #ed8936; margin-bottom: 15px;">🔍 Respaldo Legal</h4>
-                    <p>Este sistema calcula valores com base nas seguintes disposições legais:</p>
-                    <ul style="margin: 15px 0 15px 30px;">
-                        <li><strong>Hora extra:</strong> Lei Estadual nº 7.990/2001, art. 108: serviço extraordinário com acréscimo de 50% sobre a hora normal, calculada sobre soldo + GAP. Decreto Estadual nº 8.095/2002, art. 7º, regulamenta a base e o coeficiente conforme a jornada de 30h ou 40h semanais. Para jornada de 40h, a jurisprudência do TJBA/STJ usa divisor mensal de 200 horas.</li>
-                        <li><strong>Adicional noturno:</strong> Lei Estadual nº 7.990/2001, art. 109: serviço entre 22h e 5h com acréscimo de 50%; no serviço extraordinário noturno, o acréscimo incide sobre a remuneração da hora extra. Por isso, nesta tabela, HE noturna = HE diurna + adicional HE noturna.</li>
-                        <li><strong>VD:</strong> é a rubrica administrativa de Valor Diário/VD Evento usada pela Administração para certos serviços. Não foi localizada lei estadual específica criando o VD como substituto geral da hora extra; há decisões do TJBA reconhecendo diferenças quando serviço extraordinário foi pago por VD abaixo da hora extra do art. 108. Nesta calculadora, VD é tratado pelo valor-hora da tabela, sem presumir que ele seja juridicamente igual à HE.</li>
-                        <li><strong>Soldo e GAP:</strong> valores remuneratórios atuais decorrem da Lei Estadual nº 14.890/2025. A tabela de HE desta página confere, para os postos/graduações principais, com soldo + GAP referência V, divisor 200 e acréscimo de 50%; quem está em outra referência de GAP deve conferir o contracheque.</li>
-                        <li><strong>IRRF:</strong> progressivo sobre o mês inteiro, tabela de 2026 e redução da Lei nº 15.270/2025. Caso-base adotado: policial que tira extra e já está na faixa marginal de 27,5%; a calculadora usa essa estimativa simples para todos os postos/graduações, sem pedir outros dados.</li>
-                        <li><strong>Previdência:</strong> horas extras são verba transitória e não incorporável; pelo Tema 163 do STF, não deve incidir contribuição previdenciária sobre verba não incorporável aos proventos. O contracheque concreto prevalece para conferir rubricas e descontos.</li>
-                    </ul>
-                    <p><strong>Período noturno:</strong> das 22h às 5h.</p>
-                </div>
-
-                <div class="info-text">
-                    <h4 style="color: #48bb78; margin-bottom: 15px;">ℹ️ Como Utilizar</h4>
-                    <ol style="margin-left: 20px;">
-                        <li>Selecione sua graduação/posto</li>
-                        <li>Informe as horas extras diurnas trabalhadas</li>
-                        <li>Informe as horas extras noturnas (das 22h às 5h)</li>
-                        <li>Informe as horas em VD diurno e noturno</li>
-                        <li>Clique em "CALCULAR HORAS EXTRAS"</li>
-                    </ol>
-                </div>
-
-                <div class="disclaimer">
-                    <h4 style="color: #e53e3e; margin-bottom: 10px;">⚠️ Limitações do Sistema</h4>
-                    <p>Este cálculo é uma estimativa e <strong>não considera</strong>:</p>
-                    <ul style="margin: 10px 0 10px 30px;">
-                        <li>Outros encargos sociais e previdenciários</li>
-                        <li>Descontos específicos da categoria</li>
-                        <li>Variações regionais ou específicas</li>
-                    </ul>
-                    <p><strong>Consulte sempre o departamento pessoal para valores líquidos exatos.</strong></p>
-                </div>
-
-                <div class="test-warning">
-                    <h4 style="color: #856404; margin-bottom: 10px;">🔬 Status do Sistema</h4>
-                    <p><strong>EM FASE DE TESTES</strong> - Este sistema está em desenvolvimento e validação.</p>
-                    <p>Possíveis incongruências nos cálculos ou valores podem ser relatadas à equipe responsável.</p>
-                </div>
-            </div>
-        </div>
+    <div class="field">
+      <label for="posto">Posto/graduação</label>
+      <select id="posto">
+        <option value="CEL PM">CEL PM</option>
+        <option value="TEN CEL PM">TEN CEL PM</option>
+        <option value="MAJ PM">MAJ PM</option>
+        <option value="CAP PM">CAP PM</option>
+        <option value="TEN PM">TEN PM</option>
+        <option value="ASP OF PM">ASP OF PM</option>
+        <option value="AL OF PM 1 ANO">AL OF PM 1 ANO</option>
+        <option value="AL OF PM 2 ANO">AL OF PM 2 ANO</option>
+        <option value="AL OF PM 3 ANO">AL OF PM 3 ANO</option>
+        <option value="SUB TEN PM">SUB TEN PM</option>
+        <option value="SGT PM">SGT PM</option>
+        <option value="CB PM">CB PM</option>
+        <option value="SD PM" selected>SD PM</option>
+        <option value="AL SD PM">AL SD PM</option>
+        <option value="ALUNO OFICIAL - CFTA PM - ST">ALUNO OFICIAL - CFTA PM - ST</option>
+        <option value="ALUNO OFICIAL - CFOA PM - SGT">ALUNO OFICIAL - CFOA PM - SGT</option>
+        <option value="ALUNO OFICIAL - CFOA PM - ST">ALUNO OFICIAL - CFOA PM - ST</option>
+      </select>
     </div>
 
-    <script>
-        // Tabela de valores
-        const tabelaValores = {
-            'CEL PM': { he: [130.46, 65.23], vd: [70.83, 84.95] },
-            'TEN CEL PM': { he: [118.70, 59.35], vd: [68.95, 82.71] },
-            'MAJ PM': { he: [109.17, 54.59], vd: [68.36, 82.01] },
-            'CAP PM': { he: [89.95, 44.98], vd: [68.19, 81.74] },
-            'TEN PM': { he: [75.36, 37.68], vd: [67.66, 81.18] },
-            'ASP OF PM': { he: [45.25, 22.63], vd: [47.08, 56.49] },
-            'AL OF PM 1 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
-            'AL OF PM 2 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
-            'AL OF PM 3 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
-            'SUB TEN PM': { he: [44.44, 22.22], vd: [35.27, 42.34] },
-            'SGT PM': { he: [41.18, 20.59], vd: [30.61, 36.97] },
-            'CB PM': { he: [37.71, 18.86], vd: [29.22, 35.27] },
-            'SD PM': { he: [35.39, 17.70], vd: [27.86, 33.67] },
-            'AL SD PM': { he: [0, 0], vd: [0, 0] },
-            'ALUNO OFICIAL - CFTA PM - ST': { he: [45.00, 22.50], vd: [37.73, 45.25] },
-            'ALUNO OFICIAL - CFOA PM - SGT': { he: [45.00, 22.50], vd: [37.73, 45.25] },
-            'ALUNO OFICIAL - CFOA PM - ST': { he: [45.00, 22.50], vd: [37.73, 45.25] }
-        };
+    <div class="grid">
+      <div class="field">
+        <label for="he_normal">Horas extras diurnas (HE)</label>
+        <input type="number" id="he_normal" min="0" step="0.5" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="he_noturna">Horas extras noturnas (22h às 5h)</label>
+        <input type="number" id="he_noturna" min="0" step="0.5" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="vd_normal">Horas em VD diurno</label>
+        <input type="number" id="vd_normal" min="0" step="0.5" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="vd_noturno">Horas em VD noturno</label>
+        <input type="number" id="vd_noturno" min="0" step="0.5" inputmode="decimal" placeholder="0">
+      </div>
+    </div>
 
-        function formatarMoeda(valor) {
-            return 'R$ ' + valor.toFixed(2).replace('.', ',');
-        }
+    <div class="result" aria-live="polite">
+      <div class="totals">
+        <div>
+          <span class="total-label">Total bruto</span>
+          <div class="total-value" id="total_bruto">R$ 0,00</div>
+        </div>
+        <div>
+          <span class="total-label">Total líquido estimado</span>
+          <div class="total-value net" id="total_liquido">R$ 0,00</div>
+        </div>
+      </div>
 
-        function calcularHoras() {
-            const posto = document.getElementById('posto').value;
-            const heNormal = parseFloat(document.getElementById('he_normal').value) || 0;
-            const heNoturna = parseFloat(document.getElementById('he_noturna').value) || 0;
-            const vdNormal = parseFloat(document.getElementById('vd_normal').value) || 0;
-            const vdNoturno = parseFloat(document.getElementById('vd_noturno').value) || 0;
+      <div class="tax-visual" role="img" aria-label="De cada 100 reais, 72 reais e 50 centavos ficam líquidos e 27 reais e 50 centavos são imposto estimado">
+        <div class="tax-net">Líquido 72,5%</div>
+        <div class="tax-cut">IRRF 27,5%</div>
+      </div>
+      <p class="note">Estimativa simples. No contracheque, o IRRF é progressivo sobre o mês inteiro e pode variar conforme o total tributável; entre R$ 5.000 e R$ 7.350, a perda gradual da redução pode elevar o desconto marginal para cerca de 40,8%.</p>
 
-            if (!posto) {
-                alert('Por favor, selecione seu posto/graduação.');
-                return;
-            }
+      <details>
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Detalhamento do cálculo</summary>
+        <div class="row"><span>Horas extras diurnas</span><span id="total_he_normal">R$ 0,00</span></div>
+        <div class="row"><span>Horas extras noturnas</span><span id="total_he_noturna">R$ 0,00</span></div>
+        <div class="row"><span>VD diurno (horas × valor-hora)</span><span id="total_vd_normal">R$ 0,00</span></div>
+        <div class="row"><span>VD noturno (horas × valor-hora)</span><span id="total_vd_noturno">R$ 0,00</span></div>
+        <div class="row"><span>Total de HE (bruto)</span><span id="breakdown_he_bruto">R$ 0,00</span></div>
+        <div class="row"><span>Total de VD (bruto)</span><span id="breakdown_vd_bruto">R$ 0,00</span></div>
+        <div class="row"><span>IRRF estimado (27,5% sobre HE + VD)</span><span id="irrf_he" class="negative">R$ 0,00</span></div>
+      </details>
+    </div>
+  </section>
 
-            const valores = tabelaValores[posto];
-            
-            // CÁLCULOS CORRETOS:
-            // Hora Extra Diurna: apenas o valor base
-            const totalHENormal = heNormal * valores.he[0];
-            
-            // Hora Extra Noturna: valor base + adicional noturno
-            const totalHENoturna = heNoturna * (valores.he[0] + valores.he[1]);
-            
-            // VD Diurno (horas × valor-hora): apenas o valor base
-            const totalVDNormal = vdNormal * valores.vd[0];
-            
-            // VD Noturno (horas × valor-hora): usa apenas o valor do VL-AN (já é o valor final) - CORREÇÃO AQUI
-            const totalVDNoturno = vdNoturno * valores.vd[1];
-            
-            // Totais por categoria
-            const totalHE = totalHENormal + totalHENoturna;
-            const totalVD = totalVDNormal + totalVDNoturno;
-            const totalBruto = totalHE + totalVD;
-            
-            // Estimativa simples: extra normalmente cai na faixa marginal de 27,5%.
-            const irrfHE = totalBruto * 0.275;
-            const totalLiquido = totalBruto - irrfHE;
+  <section class="panel" id="tabelas" role="tabpanel" aria-labelledby="tab-tabelas" hidden>
+    <h3 class="sec">Tabelas de valores de referência</h3>
+    <div class="tables">
+      <div class="table-box">
+        <h4>Horas extras (HE), por hora</h4>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Posto/grad.</th><th>Valor HE</th><th>Adic. HE noturna</th></tr></thead>
+            <tbody>
+              <tr><td>CEL PM</td><td>130,46</td><td>65,23</td></tr>
+              <tr><td>TEN CEL PM</td><td>118,70</td><td>59,35</td></tr>
+              <tr><td>MAJ PM</td><td>109,17</td><td>54,59</td></tr>
+              <tr><td>CAP PM</td><td>89,95</td><td>44,98</td></tr>
+              <tr><td>TEN PM</td><td>75,36</td><td>37,68</td></tr>
+              <tr><td>ASP OF PM</td><td>45,25</td><td>22,63</td></tr>
+              <tr><td>AL OF PM 1 ANO</td><td>45,00</td><td>22,50</td></tr>
+              <tr><td>AL OF PM 2 ANO</td><td>45,00</td><td>22,50</td></tr>
+              <tr><td>AL OF PM 3 ANO</td><td>45,00</td><td>22,50</td></tr>
+              <tr><td>SUB TEN PM</td><td>44,44</td><td>22,22</td></tr>
+              <tr><td>SGT PM</td><td>41,18</td><td>20,59</td></tr>
+              <tr><td>CB PM</td><td>37,71</td><td>18,86</td></tr>
+              <tr><td>SD PM</td><td>35,39</td><td>17,70</td></tr>
+              <tr><td>AL SD PM</td><td>0,00</td><td>0,00</td></tr>
+              <tr><td>ALUNO OFICIAL - CFTA PM - ST</td><td>45,00</td><td>22,50</td></tr>
+              <tr><td>ALUNO OFICIAL - CFOA PM - SGT</td><td>45,00</td><td>22,50</td></tr>
+              <tr><td>ALUNO OFICIAL - CFOA PM - ST</td><td>45,00</td><td>22,50</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-            // Exibir resultados - Proventos
-            document.getElementById('total_he_normal').textContent = formatarMoeda(totalHENormal);
-            document.getElementById('total_he_noturna').textContent = formatarMoeda(totalHENoturna);
-            document.getElementById('total_vd_normal').textContent = formatarMoeda(totalVDNormal);
-            document.getElementById('total_vd_noturno').textContent = formatarMoeda(totalVDNoturno);
-            
-            // Exibir descontos
-            document.getElementById('irrf_he').textContent = formatarMoeda(irrfHE);
-            
-            // Exibir totais
-            document.getElementById('total_bruto').textContent = formatarMoeda(totalBruto);
-            document.getElementById('total_liquido').textContent = formatarMoeda(totalLiquido);
-            
-            // Exibir detalhamento
-            document.getElementById('breakdown_he_bruto').textContent = formatarMoeda(totalHE);
-            document.getElementById('breakdown_vd_bruto').textContent = formatarMoeda(totalVD);
-            document.getElementById('breakdown_irrf').textContent = formatarMoeda(irrfHE);
-            
-            document.getElementById('resultado').classList.remove('hidden');
-        }
+      <div class="table-box">
+        <h4>Valor diário (VD), por hora</h4>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Posto/grad.</th><th>Valor VD</th><th>VD noturno</th></tr></thead>
+            <tbody>
+              <tr><td>CEL PM</td><td>70,83</td><td>84,95</td></tr>
+              <tr><td>TEN CEL PM</td><td>68,95</td><td>82,71</td></tr>
+              <tr><td>MAJ PM</td><td>68,36</td><td>82,01</td></tr>
+              <tr><td>CAP PM</td><td>68,19</td><td>81,74</td></tr>
+              <tr><td>TEN PM</td><td>67,66</td><td>81,18</td></tr>
+              <tr><td>ASP OF PM</td><td>47,08</td><td>56,49</td></tr>
+              <tr><td>AL OF PM 1 ANO</td><td>37,73</td><td>45,25</td></tr>
+              <tr><td>AL OF PM 2 ANO</td><td>37,73</td><td>45,25</td></tr>
+              <tr><td>AL OF PM 3 ANO</td><td>37,73</td><td>45,25</td></tr>
+              <tr><td>SUB TEN PM</td><td>35,27</td><td>42,34</td></tr>
+              <tr><td>SGT PM</td><td>30,61</td><td>36,97</td></tr>
+              <tr><td>CB PM</td><td>29,22</td><td>35,27</td></tr>
+              <tr><td>SD PM</td><td>27,86</td><td>33,67</td></tr>
+              <tr><td>AL SD PM</td><td>0,00</td><td>0,00</td></tr>
+              <tr><td>ALUNO OFICIAL - CFTA PM - ST</td><td>37,73</td><td>45,25</td></tr>
+              <tr><td>ALUNO OFICIAL - CFOA PM - SGT</td><td>37,73</td><td>45,25</td></tr>
+              <tr><td>ALUNO OFICIAL - CFOA PM - ST</td><td>37,73</td><td>45,25</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
 
-        function openTab(tabName) {
-            // Esconder todas as abas
-            const tabContents = document.getElementsByClassName('tab-content');
-            for (let i = 0; i < tabContents.length; i++) {
-                tabContents[i].classList.remove('active');
-            }
+    <div class="legend">
+      <strong>Legenda</strong>
+      <ul>
+        <li><strong>Valor HE:</strong> valor da hora extra diurna, por hora.</li>
+        <li><strong>Valor VD:</strong> valor do VD diurno, por hora de serviço.</li>
+        <li><strong>Adicional HE noturna:</strong> acréscimo por hora extra entre 22h e 5h; <strong>VD noturno</strong> já é o valor-hora final da tabela.</li>
+        <li>Tabela de pagamento atualizada em 15/04/2026 e conferida nesta página em 23/12/2026.</li>
+      </ul>
+    </div>
+  </section>
 
-            // Remover active de todas as tabs
-            const tabs = document.getElementsByClassName('tab');
-            for (let i = 0; i < tabs.length; i++) {
-                tabs[i].classList.remove('active');
-            }
+  <section class="panel" id="informacoes" role="tabpanel" aria-labelledby="tab-informacoes" hidden>
+    <h3 class="sec">Informações legais e técnicas</h3>
 
-            // Mostrar a aba selecionada
-            document.getElementById(tabName).classList.add('active');
-            
-            // Adicionar active na tab clicada
-            event.currentTarget.classList.add('active');
-        }
-    </script>
+    <div class="prose">
+      <h4>Respaldo legal</h4>
+      <p>Os valores seguem as disposições abaixo:</p>
+      <ul>
+        <li><strong>Hora extra:</strong> Lei Estadual nº 7.990/2001, art. 108: serviço extraordinário com acréscimo de 50% sobre a hora normal, calculada sobre soldo + GAP. Decreto Estadual nº 8.095/2002, art. 7º, regulamenta a base e o coeficiente conforme a jornada de 30h ou 40h semanais. Para jornada de 40h, a jurisprudência do TJBA/STJ usa divisor mensal de 200 horas.</li>
+        <li><strong>Adicional noturno:</strong> Lei Estadual nº 7.990/2001, art. 109: serviço entre 22h e 5h com acréscimo de 50%; no serviço extraordinário noturno, o acréscimo incide sobre a remuneração da hora extra. Por isso, nesta tabela, HE noturna = HE diurna + adicional HE noturna.</li>
+        <li><strong>VD:</strong> é a rubrica administrativa de Valor Diário/VD Evento usada pela Administração para certos serviços. Não foi localizada lei estadual específica criando o VD como substituto geral da hora extra; há decisões do TJBA reconhecendo diferenças quando serviço extraordinário foi pago por VD abaixo da hora extra do art. 108. Nesta calculadora, VD é tratado pelo valor-hora da tabela, sem presumir que ele seja juridicamente igual à HE.</li>
+        <li><strong>Soldo e GAP:</strong> valores remuneratórios atuais decorrem da Lei Estadual nº 14.890/2025. A tabela de HE desta página confere, para os postos/graduações principais, com soldo + GAP referência V, divisor 200 e acréscimo de 50%; quem está em outra referência de GAP deve conferir o contracheque.</li>
+        <li><strong>IRRF:</strong> progressivo sobre o mês inteiro, tabela de 2026 e redução da Lei nº 15.270/2025. Caso-base adotado: policial que tira extra e já está na faixa marginal de 27,5%; a calculadora usa essa estimativa simples para todos os postos/graduações, sem pedir outros dados.</li>
+        <li><strong>Previdência:</strong> horas extras são verba transitória e não incorporável; pelo Tema 163 do STF, não deve incidir contribuição previdenciária sobre verba não incorporável aos proventos. O contracheque concreto prevalece para conferir rubricas e descontos.</li>
+      </ul>
+      <p><strong>Período noturno:</strong> das 22h às 5h.</p>
+    </div>
+
+    <div class="prose">
+      <h4>Como usar</h4>
+      <ol>
+        <li>Selecione seu posto ou graduação.</li>
+        <li>Informe as horas de HE diurna, HE noturna, VD diurno e VD noturno.</li>
+        <li>O bruto e o líquido estimado aparecem na hora, sem botão.</li>
+      </ol>
+    </div>
+
+    <div class="prose">
+      <h4>Limites desta conta</h4>
+      <p>É uma estimativa e <strong>não considera</strong>:</p>
+      <ul>
+        <li>Outros encargos sociais e previdenciários.</li>
+        <li>Descontos específicos da categoria.</li>
+        <li>Variações regionais ou específicas.</li>
+      </ul>
+      <p>Para o valor líquido exato, confira o contracheque ou o departamento pessoal.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>PAC · Painel de Atalhos de Consulta</span>
+  <span>Feito por SD PM Mikael, 1ª CIPM. Ferramenta independente, sem vínculo institucional.</span>
+</footer>
+
+<script>
+(function(){
+  // Tabela de valores de 15/04/2026: he [diurna, adicional noturna], vd [diurno, noturno final]
+  var tabelaValores = {
+    'CEL PM': { he: [130.46, 65.23], vd: [70.83, 84.95] },
+    'TEN CEL PM': { he: [118.70, 59.35], vd: [68.95, 82.71] },
+    'MAJ PM': { he: [109.17, 54.59], vd: [68.36, 82.01] },
+    'CAP PM': { he: [89.95, 44.98], vd: [68.19, 81.74] },
+    'TEN PM': { he: [75.36, 37.68], vd: [67.66, 81.18] },
+    'ASP OF PM': { he: [45.25, 22.63], vd: [47.08, 56.49] },
+    'AL OF PM 1 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+    'AL OF PM 2 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+    'AL OF PM 3 ANO': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+    'SUB TEN PM': { he: [44.44, 22.22], vd: [35.27, 42.34] },
+    'SGT PM': { he: [41.18, 20.59], vd: [30.61, 36.97] },
+    'CB PM': { he: [37.71, 18.86], vd: [29.22, 35.27] },
+    'SD PM': { he: [35.39, 17.70], vd: [27.86, 33.67] },
+    'AL SD PM': { he: [0, 0], vd: [0, 0] },
+    'ALUNO OFICIAL - CFTA PM - ST': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+    'ALUNO OFICIAL - CFOA PM - SGT': { he: [45.00, 22.50], vd: [37.73, 45.25] },
+    'ALUNO OFICIAL - CFOA PM - ST': { he: [45.00, 22.50], vd: [37.73, 45.25] }
+  };
+
+  function moeda(v){
+    return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  function num(id){
+    var v = parseFloat(String(document.getElementById(id).value).replace(',', '.'));
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+  function set(id, v){ document.getElementById(id).textContent = moeda(v); }
+
+  function calcular(){
+    var valores = tabelaValores[document.getElementById('posto').value] || { he:[0,0], vd:[0,0] };
+    var totalHENormal  = num('he_normal')  * valores.he[0];
+    var totalHENoturna = num('he_noturna') * (valores.he[0] + valores.he[1]);
+    var totalVDNormal  = num('vd_normal')  * valores.vd[0];
+    var totalVDNoturno = num('vd_noturno') * valores.vd[1];
+    var totalHE = totalHENormal + totalHENoturna;
+    var totalVD = totalVDNormal + totalVDNoturno;
+    var totalBruto = totalHE + totalVD;
+    var irrf = totalBruto * 0.275;
+    var totalLiquido = totalBruto - irrf;
+
+    set('total_he_normal', totalHENormal);
+    set('total_he_noturna', totalHENoturna);
+    set('total_vd_normal', totalVDNormal);
+    set('total_vd_noturno', totalVDNoturno);
+    set('breakdown_he_bruto', totalHE);
+    set('breakdown_vd_bruto', totalVD);
+    set('irrf_he', irrf);
+    set('total_bruto', totalBruto);
+    set('total_liquido', totalLiquido);
+  }
+
+  ['posto','he_normal','he_noturna','vd_normal','vd_noturno'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', calcular);
+    el.addEventListener('change', calcular);
+  });
+  calcular();
+
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

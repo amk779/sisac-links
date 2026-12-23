@@ -1,401 +1,272 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Release Operacional - PMBA</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --primary-color: #1a3e72;
-      --secondary-color: #d32f2f;
-      --light-color: #f8f9fa;
-      --dark-color: #343a40;
-      --whatsapp-color: #25D366;
-      --bg-color: #f4f4f4;
-      --text-color: #333;
-      --card-bg: white;
-      --border-color: #ddd;
-    }
-
-    [data-theme="dark"] {
-      --primary-color: #3a7bd5;
-      --bg-color: #121212;
-      --text-color: #f8f9fa;
-      --card-bg: #1e1e1e;
-      --border-color: #444;
-      --light-color: #121212;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      padding: 20px;
-      background: var(--bg-color);
-      color: var(--text-color);
-      line-height: 1.6;
-      max-width: 1000px;
-      margin: 0 auto;
-      transition: background 0.3s, color 0.3s;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 30px;
-      padding-bottom: 20px;
-      border-bottom: 2px solid var(--primary-color);
-    }
-
-    /* Removido estilo para .header img pois a imagem foi removida */
-
-    h1, h2, h3, h4 {
-      color: var(--primary-color);
-      margin-top: 0;
-    }
-
-    .dev-credit {
-      text-align: center;
-      font-size: 14px;
-      color: var(--text-color);
-      margin: 0 0 15px 0;
-      font-weight: bold;
-      padding: 5px;
-      background: rgba(0,0,0,0.1);
-      border-radius: 4px;
-    }
-
-    .section {
-      background: var(--card-bg);
-      padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      margin-bottom: 20px;
-      border: 1px solid var(--border-color);
-      transition: all 0.3s;
-    }
-
-    .btn {
-      padding: 10px 15px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: all 0.3s;
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background-color: var(--primary-color);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background-color: #0d2b57;
-    }
-
-    .btn-success {
-      background-color: #28a745;
-      color: white;
-    }
-
-    .btn-success:hover {
-      background-color: #218838;
-    }
-
-    .btn-whatsapp {
-      background-color: var(--whatsapp-color);
-      color: white;
-    }
-
-    .btn-whatsapp:hover {
-      background-color: #1da851;
-    }
-
-    input, textarea, select {
-      padding: 8px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      margin: 5px 0;
-      width: 100%;
-      background-color: var(--card-bg);
-      color: var(--text-color);
-      transition: all 0.3s;
-    }
-
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 15px;
-      margin-bottom: 10px;
-    }
-
-    .form-row > * {
-      flex: 1;
-    }
-
-    #output {
-      white-space: pre-wrap;
-      background: var(--light-color);
-      padding: 20px;
-      border-radius: 8px;
-      margin-top: 20px;
-      border: 1px solid var(--border-color);
-      font-family: 'Courier New', Courier, monospace;
-      min-height: 200px;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .action-buttons {
-      display: flex;
-      gap: 10px;
-      margin-top: 15px;
-      flex-wrap: wrap;
-    }
-
-    .theme-toggle {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--primary-color);
-      color: white;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-      z-index: 1000;
-      transition: all 0.3s;
-    }
-
-    .theme-toggle:hover {
-      transform: scale(1.1);
-    }
-
-    @media (max-width: 768px) {
-      .form-row {
-        flex-direction: column;
-        gap: 10px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Gerador de release operacional da PMBA para enviar no WhatsApp.">
+<title>Release Operacional · PAC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1b2a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1b2a; --navy-2:#1b263b; --accent:#415a77;
+  --bg:#f4f6f8; --surface:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --green:#1f7a4d; --radius:10px;
+}
+[data-theme="dark"]{
+  --bg:#10161f; --surface:#182130; --text:#e6ecf3; --muted:#94a6bb; --border:#2a3648;
+  --navy:#0a141f; --accent:#7e9ab8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.header-in{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand svg{width:26px;height:26px;color:#9db4cc}
+.brand h1{font-size:1.15rem;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.brand span{display:block;font-size:.72rem;font-weight:500;color:#9db4cc;letter-spacing:.06em;text-transform:uppercase}
+.credit{text-align:right;font-size:.8rem;color:#cbd5e1}
+.credit small{display:block;font-size:.72rem;color:#8fa3ba}
+main{max-width:900px;margin:0 auto;padding:26px 20px 8px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:500}
+.back svg{width:17px;height:17px}
+h2.page{font-size:1.35rem;font-weight:700;color:var(--text);margin:2px 0 4px}
+.lede{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.card h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.card h3 svg{color:var(--accent)}
+.field{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:7px}
+input,textarea,select{width:100%;min-height:52px;padding:12px 14px;font:inherit;font-size:1rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(65,90,119,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn{appearance:none;border:1px solid var(--navy-2);background:var(--navy-2);color:#fff;font:inherit;font-weight:600;font-size:.94rem;min-height:50px;padding:12px 20px;border-radius:var(--radius);cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.btn:hover{background:var(--navy)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.whats{background:var(--green);border-color:var(--green)}
+.btn.whats:hover{background:#18603c}
+#output{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px;font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:.9rem;min-height:180px;margin-bottom:14px}
+#output:empty::before{content:'O texto gerado aparece aqui.';color:var(--muted);font-family:'Inter',system-ui,sans-serif}
+.theme-toggle{position:fixed;bottom:20px;right:20px;width:52px;height:52px;border-radius:50%;background:var(--navy-2);color:#fff;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:30}
+.theme-toggle svg{width:22px;height:22px}
+footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:640px){
+  .header-in{padding:12px 16px}
+  .credit{text-align:left}
+  main{padding:18px 16px 4px}
+  .row2{grid-template-columns:1fr}
+  .btn{flex:1;justify-content:center}
+  footer{padding:20px 16px 30px}
+}
+</style>
 </head>
 <body>
 
-<button class="theme-toggle" onclick="toggleTheme()">
-  <i class="fas fa-moon"></i>
+<header>
+  <div class="header-in">
+    <a class="brand" href="index.html" aria-label="PAC, página inicial">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg>
+      <span><h1>PAC</h1><span>Painel de Atalhos de Consulta</span></span>
+    </a>
+    <p class="credit">SD PM Mikael, 1ª CIPM<small>Ferramenta independente, sem vínculo institucional.</small></p>
+  </div>
+</header>
+
+<main>
+  <a class="back" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar aos atalhos</a>
+  <h2 class="page">Release operacional</h2>
+  <p class="lede">Preencha os dados do ocorrido e gere o texto pronto para o WhatsApp.</p>
+
+  <section class="card">
+    <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Dados do ocorrido</h3>
+
+    <div class="field">
+      <label for="cpr">Comando de Policiamento Regional</label>
+      <select id="cpr">
+        <option value="CPRC-A">CPRC-A (Atlântico)</option>
+        <option value="CPRC-BTS">CPRC-BTS (Bahia de Todos os Santos)</option>
+        <option value="CPRC-C">CPRC-C</option>
+        <option value="CPRMS">CPRMS</option>
+        <option value="CPR-N">CPR-N</option>
+        <option value="CPR-Recôncavo">CPR-Recôncavo</option>
+        <option value="CPR-Sul">CPR-Sul</option>
+        <option value="CPR-Oeste">CPR-Oeste</option>
+        <option value="CPR-Chapada">CPR-Chapada</option>
+        <option value="CPR-Sudoeste">CPR-Sudoeste</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="tipo-ocorrencia">Tipo de ocorrência</label>
+      <input type="text" id="tipo-ocorrencia" placeholder="Ex: APREENSÃO DE ARMA DE FOGO">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="data">Data</label>
+        <input type="date" id="data">
+      </div>
+      <div class="field">
+        <label for="hora">Horário</label>
+        <input type="time" id="hora">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="local">Local</label>
+      <input type="text" id="local" placeholder="Ex: AVENIDA CENTENÁRIO - SALVADOR">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="uopm">UOPM</label>
+        <input type="text" id="uopm" placeholder="Ex: 12º BPM">
+      </div>
+      <div class="field">
+        <label for="recurso">Recurso</label>
+        <input type="text" id="recurso" placeholder="Ex: 9.0109">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="relato">Relato da ocorrência</label>
+      <textarea id="relato" placeholder="Descreva detalhadamente o ocorrido"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" onclick="gerarRelease()">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        Gerar release
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9.5 13.5l2 2 3.5-4"/></svg>Release gerado</h3>
+    <div id="output"></div>
+    <div class="actions">
+      <button class="btn ghost copy-btn" type="button" onclick="copiarTexto()">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copiar texto</span>
+      </button>
+      <a class="btn whats" id="whatsapp-btn" target="_blank" rel="noopener noreferrer" style="display:none">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        Enviar por WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>PAC · Painel de Atalhos de Consulta</span>
+  <span>Feito por SD PM Mikael, 1ª CIPM. Ferramenta independente, sem vínculo institucional.</span>
+</footer>
+
+<button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro">
+  <svg class="ic" id="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
 </button>
 
-<div class="header">
-  <div class="dev-credit">Desenvolvido por SD PM MIKAEL - 1ª CIPM</div>
-  <h1>Release Operacional</h1>
-  </div>
-
-<div class="section">
-  <h3><i class="fas fa-file-alt"></i> Preencha os dados do ocorrido:</h3>
-  
-  <div class="form-group">
-    <label for="cpr">Comando de Policiamento Regional:</label>
-    <select id="cpr">
-      <option value="CPRC-A">CPRC-A (Atlântico)</option>
-      <option value="CPRC-BTS">CPRC-BTS (Bahia de Todos os Santos)</option>
-      <option value="CPRC-C">CPRC-C</option>
-      <option value="CPRMS">CPRMS</option>
-      <option value="CPR-N">CPR-N</option>
-      <option value="CPR-Recôncavo">CPR-Recôncavo</option>
-      <option value="CPR-Sul">CPR-Sul</option>
-      <option value="CPR-Oeste">CPR-Oeste</option>
-      <option value="CPR-Chapada">CPR-Chapada</option>
-      <option value="CPR-Sudoeste">CPR-Sudoeste</option>
-    </select>
-  </div>
-  
-  <div class="form-group">
-    <label for="tipo-ocorrencia">Tipo de Ocorrência:</label>
-    <input type="text" id="tipo-ocorrencia" placeholder="Ex: APREENSÃO DE ARMA DE FOGO">
-  </div>
-  
-  <div class="form-row">
-    <div class="form-group">
-      <label for="data">Data:</label>
-      <input type="date" id="data">
-    </div>
-    <div class="form-group">
-      <label for="hora">Horário:</label>
-      <input type="time" id="hora">
-    </div>
-  </div>
-  
-  <div class="form-group">
-    <label for="local">Local:</label>
-    <input type="text" id="local" placeholder="Ex: AVENIDA CENTENÁRIO - SALVADOR">
-  </div>
-  
-  <div class="form-group">
-    <label for="uopm">UOPM:</label>
-    <input type="text" id="uopm" placeholder="Ex: 12º BPM">
-  </div>
-  
-  <div class="form-group">
-    <label for="recurso">Recurso:</label>
-    <input type="text" id="recurso" placeholder="Ex: 9.0109">
-  </div>
-  
-  <div class="form-group">
-    <label for="relato">Relato da Ocorrência:</label>
-    <textarea id="relato" placeholder="Descreva detalhadamente o ocorrido"></textarea>
-  </div>
-  
-  <div class="action-buttons">
-    <button class="btn btn-primary" onclick="gerarRelease()">
-      <i class="fas fa-file-alt"></i> Gerar Release
-    </button>
-  </div>
-</div>
-
-<div class="section">
-  <h3><i class="fas fa-clipboard-check"></i> Release Gerado:</h3>
-  <div id="output"></div>
-  
-  <div class="action-buttons">
-    <button class="btn btn-primary copy-btn" onclick="copiarTexto()">
-      <i class="far fa-copy"></i> Copiar Texto
-    </button>
-    <a class="btn btn-whatsapp" id="whatsapp-btn" target="_blank" style="display: none;">
-      <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
-    </a>
-  </div>
-</div>
-
 <script>
-  // Função para alternar tema
-  function toggleTheme() {
-    const body = document.body;
-    const currentTheme = body.getAttribute('data-theme');
-    const icon = document.querySelector('.theme-toggle i');
-    
-    if (currentTheme === 'dark') {
-      body.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-      icon.classList.replace('fa-sun', 'fa-moon');
-    } else {
-      body.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-      icon.classList.replace('fa-moon', 'fa-sun');
-    }
-  }
+var ICONE_LUA = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
+var ICONE_SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>';
 
-  // Carregar tema salvo
-  function loadTheme() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    const icon = document.querySelector('.theme-toggle i');
-    
-    if (savedTheme === 'dark') {
-      document.body.setAttribute('data-theme', 'dark');
-      icon.classList.replace('fa-moon', 'fa-sun');
-    }
-  }
+function aplicarTema(tema){
+  if(tema === 'dark'){ document.body.setAttribute('data-theme','dark'); }
+  else { document.body.removeAttribute('data-theme'); }
+  document.getElementById('theme-icon').innerHTML = tema === 'dark' ? ICONE_SOL : ICONE_LUA;
+}
+function toggleTheme(){
+  var tema = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  aplicarTema(tema);
+  try { localStorage.setItem('theme', tema); } catch(e){}
+}
+function carregarTema(){
+  var tema = 'light';
+  try { tema = localStorage.getItem('theme') || 'light'; } catch(e){}
+  aplicarTema(tema);
+}
 
-  // Formatar data no padrão DD/MM/AA
-  function formatarData(dataStr) {
-    if (!dataStr) return '';
-    const partes = dataStr.split('-');
-    return `${partes[2]}/${partes[1]}/${partes[0].slice(-2)}`;
-  }
+function formatarData(dataStr){
+  if(!dataStr) return '';
+  var p = dataStr.split('-');
+  return p[2] + '/' + p[1] + '/' + p[0].slice(-2);
+}
+function formatarHora(horaStr){
+  if(!horaStr) return '';
+  var p = horaStr.split(':');
+  return p[0] + 'h' + p[1] + 'MIN';
+}
 
-  // Formatar hora no padrão HHhMMMIN
-  function formatarHora(horaStr) {
-    if (!horaStr) return '';
-    const [horas, minutos] = horaStr.split(':');
-    return `${horas}h${minutos}MIN`;
-  }
+function gerarRelease(){
+  var siglaCPR = document.getElementById('cpr').value;
+  var tipoOcorrencia = document.getElementById('tipo-ocorrencia').value;
+  var data = document.getElementById('data').value;
+  var hora = document.getElementById('hora').value;
+  var local = document.getElementById('local').value;
+  var uopm = document.getElementById('uopm').value;
+  var recurso = document.getElementById('recurso').value;
+  var relato = document.getElementById('relato').value;
 
-  // Gera o release final com formatação para WhatsApp
-  function gerarRelease() {
-    const cprValue = document.getElementById('cpr').value; // Valor da opção selecionada (já é a sigla)
-    const tipoOcorrencia = document.getElementById('tipo-ocorrencia').value;
-    const data = document.getElementById('data').value;
-    const hora = document.getElementById('hora').value;
-    const local = document.getElementById('local').value;
-    const uopm = document.getElementById('uopm').value;
-    const recurso = document.getElementById('recurso').value;
-    const relato = document.getElementById('relato').value;
-    
-    // A sigla do CPR já é o próprio valor selecionado
-    const siglaCPR = cprValue; 
-    
-    let texto = `*POLICIA MILITAR DA BAHIA*\n`;
-    texto += `*COPPM*\n`;
-    texto += `*${siglaCPR}*\n\n`; // Usa diretamente a sigla do value
-    texto += `*RELEASE OPERACIONAL*\n\n`;
-    texto += `□ *${tipoOcorrencia.toUpperCase()}*\n__  __  __  __  __  __  __ __ \n\n`; // Convertido para maiúsculas
-    texto += `🔳 *Data:* ${formatarData(data)}\n`;
-    texto += `🔳 *Horário:* ${formatarHora(hora)}\n`;
-    texto += `🔳 *Local:* ${local.toUpperCase()}\n`; // Convertido para maiúsculas
-    texto += `🔳 *UOPM:* ${uopm.toUpperCase()}\n`; // Convertido para maiúsculas
-    texto += `◾ *Recursos:* ${recurso}\n\n`;
-    texto += `__  __  __  __  __  __ __\n\n`;
-    texto += `🔳 *Resumo:* \n\n`;
-    texto += `     ${relato}\n\n`;
-    texto += `*_PMBA, uma Força a serviço do cidadão!_*`;
-    
-    document.getElementById("output").textContent = texto.trim();
-    
-    const whatsappBtn = document.getElementById('whatsapp-btn');
-    whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
-    whatsappBtn.style.display = 'inline-flex';
+  var texto = '*POLICIA MILITAR DA BAHIA*\n';
+  texto += '*COPPM*\n';
+  texto += '*' + siglaCPR + '*\n\n';
+  texto += '*RELEASE OPERACIONAL*\n\n';
+  texto += '* ' + tipoOcorrencia.toUpperCase() + '*\n__  __  __  __  __  __  __ __ \n\n';
+  texto += '*Data:* ' + formatarData(data) + '\n';
+  texto += '*Horário:* ' + formatarHora(hora) + '\n';
+  texto += '*Local:* ' + local.toUpperCase() + '\n';
+  texto += '*UOPM:* ' + uopm.toUpperCase() + '\n';
+  texto += '*Recursos:* ' + recurso + '\n\n';
+  texto += '__  __  __  __  __  __ __\n\n';
+  texto += '*Resumo:* \n\n';
+  texto += '     ' + relato + '\n\n';
+  texto += '*_PMBA, uma Força a serviço do cidadão!_*';
+
+  document.getElementById('output').textContent = texto.trim();
+
+  var whatsappBtn = document.getElementById('whatsapp-btn');
+  whatsappBtn.href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+  whatsappBtn.style.display = 'inline-flex';
+}
+
+function copiarTexto(){
+  var output = document.getElementById('output');
+  var btn = document.querySelector('.copy-btn');
+  var rotulo = btn.querySelector('span');
+  function confirmar(){
+    rotulo.textContent = 'Copiado';
+    setTimeout(function(){ rotulo.textContent = 'Copiar texto'; }, 2000);
   }
-  
-  // Copia o texto gerado
-  function copiarTexto() {
-    const output = document.getElementById("output");
-    const range = document.createRange();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(output.textContent).then(confirmar, function(){ selecionar(); });
+  } else { selecionar(); }
+  function selecionar(){
+    var range = document.createRange();
     range.selectNode(output);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
-    document.execCommand("copy");
-    window.getSelection().removeAllRanges();
-    
-    const btn = document.querySelector('.copy-btn');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
-    setTimeout(() => {
-      btn.innerHTML = originalText;
-    }, 2000);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+    confirmar();
   }
-  
-  // Inicialização
-  document.addEventListener('DOMContentLoaded', () => {
-    // Definir data atual como padrão
-    const today = new Date();
-    const dateStr = today.toISOString().split('T')[0];
-    document.getElementById('data').value = dateStr;
-    
-    // Definir hora atual como padrão
-    const now = new Date();
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    document.getElementById('hora').value = `${hours}:${minutes}`;
-    
-    loadTheme();
-  });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  var agora = new Date();
+  document.getElementById('data').value = agora.toISOString().split('T')[0];
+  var horas = String(agora.getHours()).padStart(2,'0');
+  var minutos = String(agora.getMinutes()).padStart(2,'0');
+  document.getElementById('hora').value = horas + ':' + minutos;
+  carregarTema();
+});
 </script>
 </body>
 </html>
