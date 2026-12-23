@@ -1,5 +1,5 @@
 // PAC - cache simples para abrir offline
-var CACHE = 'pac-v1';
+var CACHE = 'pac-v2';
 var ARQUIVOS = ['./', './index.html', './calculadorahe.html', './outra-pagina.html', './manifest.webmanifest'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ARQUIVOS); }).then(function(){ return self.skipWaiting(); }));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', function(e){
         }
         return resp;
       }).catch(function(){ return cache; });
-      return cache || rede;
+      return rede.then(function(resp){ return resp && resp.ok ? resp : cache; }).catch(function(){ return cache; });
     })
   );
 });
