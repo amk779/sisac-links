@@ -89,6 +89,19 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:right}
 .copy svg{width:18px;height:18px}
 .copy.done{background:var(--green);border-color:var(--green)}
 .table-date{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+/* tabela de valores na aba calculadora */
+.values{margin-top:26px}
+.values h3{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.values .values-sub{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.values .table-box{overflow:hidden}
+tr.sel td{background:#f6efdb;font-weight:600;color:var(--navy)}
+tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+@media(max-width:680px){
+  .values table{font-size:.8rem}
+  .values th,.values td{padding:9px 7px}
+  .values th{font-size:.66rem}
+}
 footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:680px){
   .header-in{padding:12px 16px}
@@ -200,6 +213,19 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
         <span id="copiar-texto">Copiar resultado</span>
       </button>
       <p class="table-date">Tabela de pagamento de 15/04/2026.</p>
+    </div>
+
+    <div class="values">
+      <h3>Tabela de valores HE e VD</h3>
+      <p class="values-sub">Valor por hora, tabela de pagamento de 15/04/2026. A linha do posto ou graduação selecionado fica destacada.</p>
+      <div class="table-box">
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">Posto/grad.</th><th scope="col">HE diurna</th><th scope="col">HE noturna</th><th scope="col">VD diurno</th><th scope="col">VD noturno</th></tr></thead>
+            <tbody id="tbody-valores"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -343,6 +369,9 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
     document.querySelectorAll('.quick button').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-posto') === posto ? 'true' : 'false');
     });
+    document.querySelectorAll('tr[data-posto]').forEach(function(tr){
+      tr.classList.toggle('sel', tr.getAttribute('data-posto') === posto);
+    });
   }
   function setModalidade(m){
     modalidade = m;
@@ -389,16 +418,24 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
   // Aba Tabelas gerada da mesma fonte do cálculo
   (function gerarTabelas(){
     function fmt(v){ return v.toFixed(2).replace('.', ','); }
-    var he = '', vd = '';
+    var he = '', vd = '', valores = '';
     Object.keys(tabelaValores).forEach(function(posto){
       var v = tabelaValores[posto];
-      he += '<tr><td>' + posto + '</td><td>' + fmt(v.he[0]) + '</td><td>' + fmt(v.he[1]) + '</td></tr>';
-      vd += '<tr><td>' + posto + '</td><td>' + fmt(v.vd[0]) + '</td><td>' + fmt(v.vd[1]) + '</td></tr>';
+      he += '<tr data-posto="' + posto + '"><td>' + posto + '</td><td>' + fmt(v.he[0]) + '</td><td>' + fmt(v.he[1]) + '</td></tr>';
+      vd += '<tr data-posto="' + posto + '"><td>' + posto + '</td><td>' + fmt(v.vd[0]) + '</td><td>' + fmt(v.vd[1]) + '</td></tr>';
+      valores += '<tr data-posto="' + posto + '"><td>' + posto + '</td><td>' + fmt(v.he[0]) + '</td><td>' + fmt(v.he[0] + v.he[1]) + '</td><td>' + fmt(v.vd[0]) + '</td><td>' + fmt(v.vd[1]) + '</td></tr>';
     });
     document.getElementById('tbody-he').innerHTML = he;
     document.getElementById('tbody-vd').innerHTML = vd;
+    document.getElementById('tbody-valores').innerHTML = valores;
   })();
 
+
+  ['posto','horas_diurnas','horas_noturnas'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcular);
+    document.getElementById(id).addEventListener('change', calcular);
+  });
+  calcular();
 
   var tabs = document.querySelectorAll('.tab');
   tabs.forEach(function(tab){
