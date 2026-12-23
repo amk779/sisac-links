@@ -137,7 +137,7 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
   </div>
 
   <section class="panel" id="calculadora" role="tabpanel" aria-labelledby="tab-calculadora">
-    <p class="tax-rule"><strong>Imposto padrão: 27,5%.</strong> A calculadora considera o caso comum do policial que tira extra: o salário já ocupa as faixas baixas do IRRF e a HE/VD entra por cima, na faixa marginal de 27,5% da tabela progressiva de 2026, com a redução da Lei nº 15.270/2025. Por isso já desconta 27,5% automaticamente: <strong>de cada R$ 100 de extra, sobram R$ 72,50</strong>. Quem ainda não chegou nessa faixa pode pagar menos no contracheque. O VD também entra nessa conta: no contracheque, evento diurno e noturno compõem a base do imposto, mesmo com o rótulo administrativo de verba indenizatória.</p>
+    <p class="tax-rule"><strong>Hora extra com imposto padrão de 27,5%; VD sem desconto.</strong> Na HE, a calculadora considera o caso comum do policial que tira extra: o salário já ocupa as faixas baixas do IRRF e a hora extra entra por cima, na faixa marginal de 27,5% da tabela progressiva de 2026, com a redução da Lei nº 15.270/2025. Por isso já desconta 27,5% automaticamente: <strong>de cada R$ 100 de hora extra, sobram R$ 72,50</strong>. Quem ainda não chegou nessa faixa pode pagar menos no contracheque. <strong>O VD não tem esse desconto:</strong> ele é tratado como verba indenizatória e sobre ele não incide imposto de renda, conforme a própria Administração sustenta. No VD, o líquido é igual ao bruto.</p>
 
     <div class="field">
       <label for="posto">Posto/graduação</label>
@@ -195,17 +195,17 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
         </div>
       </div>
 
-      <div class="tax-visual" role="img" aria-label="De cada 100 reais, 72 reais e 50 centavos ficam líquidos e 27 reais e 50 centavos são imposto estimado">
-        <div class="tax-net">Líquido 72,5%</div>
-        <div class="tax-cut">IRRF 27,5%</div>
+      <div class="tax-visual" id="tax-visual" role="img" aria-label="De cada 100 reais de hora extra, 72 reais e 50 centavos ficam líquidos e 27 reais e 50 centavos são imposto estimado">
+        <div class="tax-net" id="tax-net">Líquido 72,5%</div>
+        <div class="tax-cut" id="tax-cut">IRRF 27,5%</div>
       </div>
-      <p class="note">Estimativa simples. No contracheque, o IRRF é progressivo sobre o mês inteiro e pode variar conforme o total tributável; entre R$ 5.000 e R$ 7.350, a perda gradual da redução pode elevar o desconto marginal para cerca de 40,8%.</p>
+      <p class="note" id="tax-note">Estimativa simples. No contracheque, o IRRF da hora extra é progressivo sobre o mês inteiro e pode variar conforme o total tributável; entre R$ 5.000 e R$ 7.350, a perda gradual da redução pode elevar o desconto marginal para cerca de 40,8%.</p>
 
       <details>
         <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Detalhamento do cálculo</summary>
         <div class="row"><span id="row-diurnas">HE diurna</span><span id="total_diurnas">R$ 0,00</span></div>
         <div class="row"><span id="row-noturnas">HE noturna</span><span id="total_noturnas">R$ 0,00</span></div>
-        <div class="row"><span>IRRF estimado (27,5%)</span><span id="irrf_he" class="negative">R$ 0,00</span></div>
+        <div class="row"><span id="row-irrf">IRRF estimado (27,5%)</span><span id="irrf_he" class="negative">R$ 0,00</span></div>
       </details>
 
       <button type="button" class="copy" id="copiar">
@@ -273,9 +273,9 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
       <ul>
         <li><strong>Hora extra:</strong> Lei Estadual nº 7.990/2001, art. 108: serviço extraordinário com acréscimo de 50% sobre a hora normal, calculada sobre soldo + GAP. Decreto Estadual nº 8.095/2002, art. 7º, regulamenta a base e o coeficiente conforme a jornada de 30h ou 40h semanais. Para jornada de 40h, a jurisprudência do TJBA/STJ usa divisor mensal de 200 horas.</li>
         <li><strong>Adicional noturno:</strong> Lei Estadual nº 7.990/2001, art. 109: serviço entre 22h e 5h com acréscimo de 50%; no serviço extraordinário noturno, o acréscimo incide sobre a remuneração da hora extra. Por isso, nesta tabela, HE noturna = HE diurna + adicional HE noturna.</li>
-        <li><strong>VD:</strong> é a rubrica administrativa de Valor Diário/VD Evento usada pela Administração para certos serviços. Não foi localizada lei estadual específica criando o VD como substituto geral da hora extra; há decisões do TJBA reconhecendo diferenças quando serviço extraordinário foi pago por VD abaixo da hora extra do art. 108. Nesta calculadora, VD é tratado pelo valor-hora da tabela, sem presumir que ele seja juridicamente igual à HE.</li>
+        <li><strong>VD:</strong> é a rubrica administrativa de Valor Diário/VD Evento usada pela Administração para certos serviços, tratada por ela como verba de natureza indenizatória. Não foi localizada lei estadual específica criando o VD como substituto geral da hora extra; há decisões do TJBA reconhecendo diferenças quando serviço extraordinário foi pago por VD abaixo da hora extra do art. 108. Nesta calculadora, VD é tratado pelo valor-hora da tabela, sem presumir que ele seja juridicamente igual à HE.</li>
         <li><strong>Soldo e GAP:</strong> valores remuneratórios atuais decorrem da Lei Estadual nº 14.890/2025. A tabela de HE desta página confere, para os postos/graduações principais, com soldo + GAP referência V, divisor 200 e acréscimo de 50%; quem está em outra referência de GAP deve conferir o contracheque.</li>
-        <li><strong>IRRF:</strong> progressivo sobre o mês inteiro, tabela de 2026 e redução da Lei nº 15.270/2025. Caso-base adotado: policial que tira extra e já está na faixa marginal de 27,5%; a calculadora usa essa estimativa simples para todos os postos/graduações, sem pedir outros dados.</li>
+        <li><strong>IRRF:</strong> na hora extra, é progressivo sobre o mês inteiro, tabela de 2026 e redução da Lei nº 15.270/2025. Caso-base adotado: policial que tira extra e já está na faixa marginal de 27,5%; a calculadora usa essa estimativa simples para todos os postos/graduações, sem pedir outros dados. <strong>Sobre o VD não incide imposto de renda</strong>, por sua natureza indenizatória, conforme sustenta a própria Administração; por isso o líquido do VD é igual ao bruto nesta conta.</li>
         <li><strong>Previdência:</strong> horas extras são verba transitória e não incorporável; pelo Tema 163 do STF, não deve incidir contribuição previdenciária sobre verba não incorporável aos proventos. O contracheque concreto prevalece para conferir rubricas e descontos.</li>
       </ul>
       <p><strong>Período noturno:</strong> das 22h às 5h.</p>
@@ -356,7 +356,8 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
       totalNoturnas = hn * valores.vd[1];
     }
     var totalBruto = totalDiurnas + totalNoturnas;
-    var irrf = totalBruto * 0.275;
+    // VD: verba indenizatória, sem incidência de imposto de renda.
+    var irrf = modalidade === 'HE' ? totalBruto * 0.275 : 0;
     var totalLiquido = totalBruto - irrf;
     ultimo = { posto:posto, modalidade:modalidade, hd:hd, hn:hn, bruto:totalBruto, irrf:irrf, liquido:totalLiquido };
     set('total_diurnas', totalDiurnas);
@@ -366,6 +367,20 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
     set('total_liquido', totalLiquido);
     document.getElementById('row-diurnas').textContent = modalidade + ' diurna (' + fmtHoras(hd) + 'h)';
     document.getElementById('row-noturnas').textContent = modalidade + ' noturna (' + fmtHoras(hn) + 'h)';
+    var taxNet = document.getElementById('tax-net'), taxCut = document.getElementById('tax-cut');
+    if(modalidade === 'VD'){
+      taxNet.style.width = '100%'; taxNet.textContent = 'Líquido 100%, sem desconto de imposto';
+      taxCut.style.display = 'none';
+      document.getElementById('tax-visual').setAttribute('aria-label', 'No VD não há desconto de imposto de renda: o líquido é igual ao bruto');
+      document.getElementById('tax-note').textContent = 'VD é tratado como verba indenizatória e sobre ele não incide imposto de renda, conforme a própria Administração sustenta. Por isso o líquido é igual ao bruto.';
+      document.getElementById('row-irrf').textContent = 'IRRF: não incide sobre o VD';
+    } else {
+      taxNet.style.width = '72.5%'; taxNet.textContent = 'Líquido 72,5%';
+      taxCut.style.display = ''; taxCut.style.width = '27.5%';
+      document.getElementById('tax-visual').setAttribute('aria-label', 'De cada 100 reais de hora extra, 72 reais e 50 centavos ficam líquidos e 27 reais e 50 centavos são imposto estimado');
+      document.getElementById('tax-note').textContent = 'Estimativa simples. No contracheque, o IRRF da hora extra é progressivo sobre o mês inteiro e pode variar conforme o total tributável; entre R$ 5.000 e R$ 7.350, a perda gradual da redução pode elevar o desconto marginal para cerca de 40,8%.';
+      document.getElementById('row-irrf').textContent = 'IRRF estimado (27,5%)';
+    }
     document.querySelectorAll('.quick button').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-posto') === posto ? 'true' : 'false');
     });
@@ -395,8 +410,11 @@ footer{max-width:900px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid
     var texto = 'Cálculo de ' + u.modalidade + ' - ' + u.posto + '\n' +
       'Horas diurnas: ' + fmtHoras(u.hd) + 'h | Horas noturnas: ' + fmtHoras(u.hn) + 'h\n' +
       'Bruto: ' + moeda(u.bruto) + '\n' +
-      'IRRF estimado (27,5%): ' + moeda(u.irrf) + '\n' +
-      'Líquido estimado: ' + moeda(u.liquido) + '\n' +
+      (u.modalidade === 'VD'
+        ? 'Sem desconto de imposto de renda (verba indenizatória)\n' +
+          'Líquido: ' + moeda(u.liquido) + '\n'
+        : 'IRRF estimado (27,5%): ' + moeda(u.irrf) + '\n' +
+          'Líquido estimado: ' + moeda(u.liquido) + '\n') +
       'Tabela de pagamento de 15/04/2026';
     var btn = this, label = document.getElementById('copiar-texto');
     function done(){
