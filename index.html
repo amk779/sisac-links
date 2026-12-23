@@ -6,6 +6,8 @@
 <meta name="description" content="Atalhos de consulta usados no serviço: IMEI, armas, processos, mandados e plataformas da PMBA.">
 <title>PAC · Painel de Atalhos de Consulta</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1b2a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1b2a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +15,7 @@
 :root{
   --navy:#0d1b2a; --navy-2:#1b263b; --accent:#415a77;
   --bg:#f4f6f8; --surface:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
-  --radius:10px;
+  --radius:10px; --gold:#a8842f;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -23,7 +25,7 @@ svg.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-wid
 header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
 .header-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand svg{width:26px;height:26px;color:#9db4cc}
+.brand svg{width:26px;height:26px;color:#c9a959}
 .brand h1{font-size:1.15rem;font-weight:700;letter-spacing:.04em;line-height:1.2}
 .brand span{display:block;font-size:.72rem;font-weight:500;color:#9db4cc;letter-spacing:.06em;text-transform:uppercase}
 .credit{text-align:right;font-size:.8rem;color:#cbd5e1}
@@ -38,7 +40,7 @@ main{max-width:1100px;margin:0 auto;padding:28px 20px 8px}
 section{margin-bottom:34px}
 section[hidden],li[hidden]{display:none}
 h2{font-size:1rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:9px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--border)}
-h2 svg{width:19px;height:19px;color:var(--accent)}
+h2 svg{width:19px;height:19px;color:var(--gold)}
 .grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .card{display:flex;align-items:center;gap:14px;min-height:72px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;transition:border-color .15s}
 .card:hover{border-color:#b6c4d4}
@@ -56,6 +58,15 @@ h2 svg{width:19px;height:19px;color:var(--accent)}
 .tooltip strong{color:#fff}
 .tooltip code{font-family:inherit;font-weight:600;color:#fff}
 .card-wrap.open .tooltip{opacity:1;visibility:visible;transform:none}
+.card{position:relative;padding-right:52px}
+.card-wrap .card{padding-right:96px}
+.star{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#b6c4d4;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px;z-index:2}
+.star svg{width:20px;height:20px}
+.star:hover{color:var(--gold)}
+.star[aria-pressed="true"]{color:var(--gold)}
+.star[aria-pressed="true"] svg{fill:var(--gold)}
+.card-wrap .star{right:48px}
+li{position:relative}
 footer{max-width:1100px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:640px){
   .header-in{padding:12px 16px}
@@ -85,10 +96,20 @@ footer{max-width:1100px;margin:0 auto;padding:22px 20px 34px;border-top:1px soli
   </div>
   <p class="no-result" id="sem-resultado">Nenhum atalho com esse nome.</p>
 
+  <section id="sec-favoritos" hidden>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>Favoritos</h2>
+    <ul class="grid" id="lista-favoritos"></ul>
+  </section>
+
+  <section id="sec-recentes" hidden>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Recentes</h2>
+    <ul class="grid" id="lista-recentes"></ul>
+  </section>
+
   <section data-cat>
-    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Consultas externas</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Consultar na rua</h2>
     <ul class="grid">
-      <li>
+      <li data-id="restricoes-de-celular-imei">
         <div class="card-wrap">
           <a class="card" href="https://www.consultaserialaparelho.com.br/public-web/home" target="_blank" rel="noopener noreferrer">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
@@ -103,72 +124,77 @@ footer{max-width:1100px;margin:0 auto;padding:22px 20px 34px;border-top:1px soli
           </div>
         </div>
       </li>
-      <li><a class="card" href="http://consultasigap.sistemas.pm.ba.gov.br/index.php" target="_blank" rel="noopener noreferrer">
+      <li data-id="consulta-crarf"><a class="card" href="http://consultasigap.sistemas.pm.ba.gov.br/index.php" target="_blank" rel="noopener noreferrer">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
         <span class="card-text"><span class="card-title">Consulta CRARF</span><span class="card-desc">Certificado de Registro de Arma</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="https://consultapublicapje.tjba.jus.br/pje/ConsultaPublica/listView.seam" target="_blank" rel="noopener noreferrer">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg>
-        <span class="card-text"><span class="card-title">PJe TJBA</span><span class="card-desc">Processos e Inquéritos</span></span>
-        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="https://servicos.dpf.gov.br/sinarm-internet/faces/publico/confirmarAutenticidadeDocumento/confAutenticidade.seam" target="_blank" rel="noopener noreferrer">
+      <li data-id="sinarm-policia-federal"><a class="card" href="https://servicos.dpf.gov.br/sinarm-internet/faces/publico/confirmarAutenticidadeDocumento/confAutenticidade.seam" target="_blank" rel="noopener noreferrer">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.6"/></svg>
         <span class="card-text"><span class="card-title">SINARM (Polícia Federal)</span><span class="card-desc">Consulta de Arma de Fogo</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="https://portalbnmp.cnj.jus.br/" target="_blank" rel="noopener noreferrer">
+      <li data-id="bnmp-cnj"><a class="card" href="https://portalbnmp.cnj.jus.br/" target="_blank" rel="noopener noreferrer">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5c1.5-2.5 2.5-2.5 3.5 0s2 2.5 3.5 0"/></svg>
         <span class="card-text"><span class="card-title">BNMP - CNJ</span><span class="card-desc">Banco Nacional de Mandados de Prisão</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li data-id="pje-tjba"><a class="card" href="https://consultapublicapje.tjba.jus.br/pje/ConsultaPublica/listView.seam" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0zM19 6l-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg>
+        <span class="card-text"><span class="card-title">PJe TJBA</span><span class="card-desc">Processos e Inquéritos</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li data-id="baralho-do-crime"><a class="card" href="https://disquedenuncia.ssp.ba.gov.br/baralho-do-crime/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        <span class="card-text"><span class="card-title">Baralho do Crime</span><span class="card-desc">Alvos prioritários da SSP-BA</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li data-id="pessoas-desaparecidas"><a class="card" href="https://desaparecidos.policiacivil.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.2 0 2.3.3 3.2.8M16.5 16.5l5 5M21.5 16.5l-5 5"/></svg>
+        <span class="card-text"><span class="card-title">Pessoas Desaparecidas</span><span class="card-desc">Banco de dados PC-BA</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
     </ul>
   </section>
 
   <section data-cat>
-    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Plataformas PMBA</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16.5c.6-1.3 1.5-2 2.7-2s2.1.7 2.7 2M14.5 10h4M14.5 14h4"/></svg>Minha vida funcional</h2>
     <ul class="grid">
-      <li><a class="card" href="https://rhbahia.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+      <li data-id="rh-bahia"><a class="card" href="https://rhbahia.ba.gov.br/" target="_blank" rel="noopener noreferrer">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16.5c.6-1.3 1.5-2 2.7-2s2.1.7 2.7 2M14.5 10h4M14.5 14h4"/></svg>
         <span class="card-text"><span class="card-title">RH Bahia</span><span class="card-desc">Portal do Servidor</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="http://intranet.pm.ba.gov.br/" target="_blank" rel="noopener noreferrer">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
-        <span class="card-text"><span class="card-title">Intranet PMBA</span><span class="card-desc">Acesso restrito à rede</span></span>
-        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="http://www.pm.ba.gov.br/category/pmba/publicacao/boletim-geral-ostensivo/" target="_blank" rel="noopener noreferrer">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4l11 5V5z"/><path d="M15 8.5a4 4 0 0 1 0 7"/><path d="M7 14.5V18a2 2 0 0 0 4 0v-2.2"/></svg>
-        <span class="card-text"><span class="card-title">BGO PMBA</span><span class="card-desc">Boletim Geral Ostensivo</span></span>
-        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="http://escala.sistemas.pm.ba.gov.br/consultaEscalaIndividual.jsf" target="_blank" rel="noopener noreferrer">
+      <li data-id="escalas-pmba"><a class="card" href="http://escala.sistemas.pm.ba.gov.br/consultaEscalaIndividual.jsf" target="_blank" rel="noopener noreferrer">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
         <span class="card-text"><span class="card-title">Escalas PMBA</span><span class="card-desc">Consulta de serviço individual</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="calculadorahe.html">
+      <li data-id="bgo-pmba"><a class="card" href="https://www.pm.ba.gov.br/category/pmba/publicacao/boletim-geral-ostensivo/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4l11 5V5z"/><path d="M15 8.5a4 4 0 0 1 0 7"/><path d="M7 14.5V18a2 2 0 0 0 4 0v-2.2"/></svg>
+        <span class="card-text"><span class="card-title">BGO PMBA</span><span class="card-desc">Boletim Geral Ostensivo</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li data-id="intranet-pmba"><a class="card" href="http://intranet.pm.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+        <span class="card-text"><span class="card-title">Intranet PMBA</span><span class="card-desc">Acesso restrito à rede</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      <li data-id="calculo-de-h-e-e-v-d"><a class="card" href="calculadorahe.html">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>
         <span class="card-text"><span class="card-title">Cálculo de H.E. e V.D.</span><span class="card-desc">Calculadora de Horas Extras local</span></span>
+        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      <li data-id="release-operacional"><a class="card" href="outra-pagina.html">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        <span class="card-text"><span class="card-title">Release Operacional</span><span class="card-desc">Gerador de release para enviar no WhatsApp</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
     </ul>
   </section>
 
   <section data-cat>
-    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M2.5 21h19M9.5 21v-6h5v6"/></svg>Secretaria de Segurança Pública</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Registrar e resolver</h2>
     <ul class="grid">
-      <li><a class="card" href="https://www.delegaciadigital.ssp.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+      <li data-id="delegacia-digital"><a class="card" href="https://www.delegaciadigital.ssp.ba.gov.br/" target="_blank" rel="noopener noreferrer">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>
         <span class="card-text"><span class="card-title">Delegacia Digital</span><span class="card-desc">Registro online de ocorrências</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="http://www.portalssp.ba.gov.br/" target="_blank" rel="noopener noreferrer">
+      <li data-id="portal-ssp-ba"><a class="card" href="https://www.portalssp.ba.gov.br/" target="_blank" rel="noopener noreferrer">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
         <span class="card-text"><span class="card-title">Portal SSP-BA</span><span class="card-desc">Página principal da secretaria</span></span>
         <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="http://desaparecidos.policiacivil.ba.gov.br/" target="_blank" rel="noopener noreferrer">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-4.8 6-4.8 1.2 0 2.3.3 3.2.8M16.5 16.5l5 5M21.5 16.5l-5 5"/></svg>
-        <span class="card-text"><span class="card-title">Pessoas Desaparecidas</span><span class="card-desc">Banco de dados PC-BA</span></span>
-        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
-      <li><a class="card" href="https://disquedenuncia.ssp.ba.gov.br/baralho-do-crime/" target="_blank" rel="noopener noreferrer">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
-        <span class="card-text"><span class="card-title">Baralho do Crime</span><span class="card-desc">Alvos prioritários da SSP-BA</span></span>
-        <svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
     </ul>
   </section>
+
 </main>
 
 <footer>
@@ -195,6 +221,8 @@ footer{max-width:1100px;margin:0 auto;padding:22px 20px 34px;border-top:1px soli
       if(visible)any=true;
     });
     empty.style.display=any?'none':'block';
+    var sf=document.getElementById('sec-favoritos'),sr=document.getElementById('sec-recentes');
+    if(q){sf.hidden=true;sr.hidden=true;}else{renderTop();}
   });
 
   var wrap=document.querySelector('.card-wrap');
@@ -210,7 +238,75 @@ footer{max-width:1100px;margin:0 auto;padding:22px 20px 34px;border-top:1px soli
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');}
   });
+
+  // Favoritos e recentes (localStorage)
+  var STAR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+  function load(k){try{return JSON.parse(localStorage.getItem(k))||[];}catch(e){return[];}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var favs=load('pac-favoritos'), recs=load('pac-recentes');
+  function cardLi(id){return document.querySelector('section[data-cat] li[data-id="'+id+'"]');}
+  function syncStars(){
+    document.querySelectorAll('.star').forEach(function(b){
+      var on=favs.indexOf(b.getAttribute('data-fav'))>-1;
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.setAttribute('aria-label',(on?'Remover dos favoritos: ':'Favoritar: ')+b.getAttribute('data-name'));
+    });
+  }
+  function renderList(ulId,secId,ids){
+    var ul=document.getElementById(ulId),sec=document.getElementById(secId);
+    ul.innerHTML='';
+    ids.forEach(function(id){
+      var src=cardLi(id); if(!src)return;
+      var clone=src.cloneNode(true);
+      clone.removeAttribute('data-id'); clone.hidden=false;
+      var help=clone.querySelector('.help'); if(help)help.remove();
+      var tip=clone.querySelector('.tooltip'); if(tip)tip.remove();
+      var cw=clone.querySelector('.card-wrap'); if(cw)cw.classList.remove('open');
+      ul.appendChild(clone);
+    });
+    sec.hidden=ul.children.length===0;
+  }
+  function renderTop(){
+    renderList('lista-favoritos','sec-favoritos',favs);
+    renderList('lista-recentes','sec-recentes',recs);
+    syncStars();
+  }
+  document.querySelectorAll('section[data-cat] li[data-id]').forEach(function(li){
+    var id=li.getAttribute('data-id');
+    var name=li.querySelector('.card-title').textContent;
+    var b=document.createElement('button');
+    b.type='button'; b.className='star'; b.innerHTML=STAR;
+    b.setAttribute('data-fav',id); b.setAttribute('data-name',name);
+    li.appendChild(b);
+  });
+  document.addEventListener('click',function(e){
+    var star=e.target.closest('.star');
+    if(star){
+      e.preventDefault(); e.stopPropagation();
+      var id=star.getAttribute('data-fav'),i=favs.indexOf(id);
+      if(i>-1)favs.splice(i,1); else favs.push(id);
+      save('pac-favoritos',favs); renderTop();
+      return;
+    }
+    var a=e.target.closest('a.card');
+    if(a){
+      var li=a.closest('li[data-id]');
+      var id2=li?li.getAttribute('data-id'):null;
+      if(!id2){
+        var orig=document.querySelector('section[data-cat] a.card[href="'+a.getAttribute('href')+'"]');
+        if(orig)id2=orig.closest('li').getAttribute('data-id');
+      }
+      if(id2){
+        recs=[id2].concat(recs.filter(function(x){return x!==id2;})).slice(0,4);
+        save('pac-recentes',recs);
+      }
+    }
+  });
+  renderTop();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>
 </html>
